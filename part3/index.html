@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IQly Part 3: ads and their entry screens</title>
+<style>
+body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f6f7fb;color:#141626;margin:0;padding:24px;line-height:1.45}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-size:24px;margin:0 0 4px} p.s{color:#4a4f68;margin:0 0 20px}
+.card{background:#fff;border:1px solid #e4e6f0;border-radius:16px;padding:18px;margin-bottom:16px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.card img{max-width:100%;border-radius:6px;box-shadow:0 4px 14px rgba(20,22,38,.12)}
+.card .t{flex:1;min-width:240px}
+.card b{font-size:17px}
+a.btn{display:inline-block;margin-top:10px;background:#1f2bd6;color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:10px}
+code{display:block;font-size:12px;color:#4a4f68;background:#f6f7fb;padding:8px;border-radius:8px;margin-top:10px;word-break:break-all}
+</style></head><body><div class="wrap">
+<h1>IQly Part 3: three ads, three entry screens</h1>
+<p class="s">Click "Open entry screen" to see where each ad lands. The links add &amp;fresh=1 so every click starts a clean session.</p>
+<div class="card"><img src="creatives/iqly-ad-320x50.png" width="320" height="50" alt="320x50 ad">
+ <div class="t"><b>320x50 mobile banner: "Are you in the top 2%?"</b><br>Motive: rank. Lands on the same question as the H1.<br>
+ <a class="btn" href="entry-screen/index.html?h=top2&utm_source=google&utm_medium=display&utm_campaign=launch&utm_content=320x50&fresh=1">Open entry screen &rarr;</a>
+ <code>Ad click URL: /?h=top2&amp;utm_source=google&amp;utm_medium=display&amp;utm_campaign=launch&amp;utm_content=320x50</code></div></div>
+<div class="card"><img src="creatives/iqly-ad-250x250.png" width="250" height="250" alt="250x250 ad">
+ <div class="t"><b>250x250 square: "Your brain already wants to finish this."</b><br>Motive: curiosity. Lands on the same grid as question 1, one tap to answer.<br>
+ <a class="btn" href="entry-screen/index.html?h=grid&utm_source=google&utm_medium=display&utm_campaign=launch&utm_content=250x250&fresh=1">Open entry screen &rarr;</a>
+ <code>Ad click URL: /?h=grid&amp;utm_source=google&amp;utm_medium=display&amp;utm_campaign=launch&amp;utm_content=250x250</code></div></div>
+<div class="card"><video src="creatives/iqly-ad-1080x1920.mp4" poster="creatives/iqly-ad-1080x1920.png" width="216" height="384" controls muted loop playsinline style="border-radius:6px;background:#000"></video>
+ <div class="t"><b>1080x1920 vertical: "You think you're smarter than average."</b><br>Motive: prove it. 6-second video (shown at 20%). Static version: creatives/iqly-ad-1080x1920.png. Lands on "Which half are you?", the line the ad ends on.<br>
+ <a class="btn" href="entry-screen/index.html?h=half&utm_source=youtube&utm_medium=video&utm_campaign=launch&utm_content=1080x1920&fresh=1">Open entry screen &rarr;</a>
+ <code>Ad click URL: /?h=half&amp;utm_source=youtube&amp;utm_medium=video&amp;utm_campaign=launch&amp;utm_content=1080x1920</code></div></div>
+<p class="s">Add &amp;debug=1 to any entry screen link to see the live funnel for that creative.</p>
+</div></body></html>

@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f2bd6">
+<title>Free IQ Test | IQly - Get Your IQ Score in 5 Minutes</title>
+<meta name="description" content="Take the free IQly IQ test. 20 questions, about 5 minutes. See your IQ score and how you rank against everyone else.">
+<style>
+:root{
+  --brand:#1f2bd6; --brand-dark:#1620a8; --brand-soft:#eef0ff;
+  --ink:#141626; --ink-2:#4a4f68; --ink-3:#8a8fa8; --line:#e4e6f0;
+  --bg:#f6f7fb; --card:#fff; --ok:#12a150; --ok-soft:#e7f7ee; --warn:#c2410c;
+  --radius:16px; --shadow:0 1px 2px rgba(20,22,38,.06),0 8px 24px rgba(20,22,38,.06);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;line-height:1.45}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font:inherit}
+.app{min-height:100%;display:flex;flex-direction:column}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;max-width:1080px;width:100%;margin:0 auto}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.5px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.logo .mark{width:28px;height:28px;border-radius:8px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:800}
+.logo b{color:var(--brand)}
+.top-meta{font-size:13px;color:var(--ink-3)}
+main{flex:1;width:100%;max-width:1080px;margin:0 auto;padding:0 20px 24px}
+.screen{display:none;animation:fade .25s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;padding:0 24px;border-radius:14px;background:var(--brand);color:#fff;font-weight:700;font-size:18px;box-shadow:0 6px 16px rgba(31,43,214,.28);transition:transform .08s,background .15s}
+.btn:hover{background:var(--brand-dark)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.link-btn{color:var(--ink-3);font-size:14px;padding:10px;text-decoration:underline;text-underline-offset:3px}
+
+/* landing */
+.hero{position:relative;overflow:hidden;border-radius:24px;background:radial-gradient(120% 90% at 100% 0%,#6d4dff 0%,rgba(109,77,255,0) 55%),linear-gradient(155deg,#1f2bd6 0%,#2a1d8f 60%,#191970 100%);color:#fff;padding:28px 22px 26px;display:grid;gap:26px;box-shadow:0 20px 50px rgba(31,43,214,.25)}
+.hero .deco{position:absolute;inset:0;pointer-events:none;opacity:.16}
+.hero .deco svg{position:absolute;color:#fff}
+.hero-copy{position:relative}
+.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}
+.pill .ic{width:14px;height:14px;color:#7CF0B2}
+.hero h1{font-size:44px;line-height:1.02;letter-spacing:-1.6px;margin:16px 0 8px;font-weight:800}
+.hero h1 em{font-style:normal;color:#FFC93C}
+.hero p.sub{font-size:19px;color:rgba(255,255,255,.82);font-weight:500}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:22px 0 22px}
+.chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 8px;text-align:center}
+.chip .ic{width:22px;height:22px;color:#FFC93C;display:block;margin:0 auto 6px}
+.chip b{display:block;font-size:17px;letter-spacing:-.3px}
+.chip span{font-size:12px;color:rgba(255,255,255,.7)}
+.btn.cta{background:#FFC93C;color:#141626;box-shadow:0 8px 22px rgba(255,201,60,.35)}
+.btn.cta:hover{background:#ffd45f}
+.cta-note{display:flex;justify-content:center;gap:14px;margin-top:12px;font-size:13px;color:rgba(255,255,255,.75)}
+.cta-note span{display:inline-flex;align-items:center;gap:5px}
+.cta-note .ic{width:14px;height:14px;color:#7CF0B2}
+.sample{position:relative;background:#fff;color:var(--ink);border-radius:18px;padding:18px;box-shadow:0 18px 40px rgba(10,10,60,.35)}
+.sample .tag{position:absolute;top:14px;right:14px;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--ink-3);background:var(--bg);padding:4px 8px;border-radius:6px}
+.sample .lbl{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--ink-3)}
+.sample .big{display:flex;align-items:baseline;gap:10px;margin:2px 0 4px}
+.sample .big b{font-size:46px;letter-spacing:-2px;color:var(--brand);line-height:1}
+.sample .big span{font-size:13px;font-weight:700;color:var(--ok);background:var(--ok-soft);padding:3px 8px;border-radius:99px}
+.sample svg.curve{width:100%;height:auto;display:block;margin:4px 0 10px}
+.mini-bars{display:grid;gap:8px}
+.mini-bars div{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--ink-2)}
+.mini-bars i{display:block;height:7px;border-radius:9px;background:var(--line);overflow:hidden}
+.mini-bars i::after{content:"";display:block;height:100%;width:var(--w);background:var(--c);border-radius:9px}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 6px;text-align:center;font-size:13px;font-weight:700}
+.cat .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin:0 auto 8px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c)}
+.cat .ic{width:22px;height:22px}
+.flow3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 10px}
+.flow3 div{text-align:center;font-size:13px;font-weight:600;color:var(--ink-2);position:relative}
+.flow3 .ico{width:38px;height:38px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;margin:0 auto 6px}
+.flow3 .ic{width:19px;height:19px}
+.flow3 div:not(:last-child)::after{content:"";position:absolute;top:19px;right:-14%;width:28%;border-top:2px dashed var(--line)}
+.disclaimer{font-size:12px;color:var(--ink-3);text-align:center;margin:18px auto 0;max-width:520px}
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + var(--safe-b));background:rgba(246,247,251,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .2s;z-index:20}
+.sticky-cta.show{transform:none}
+.sticky-cta .btn.cta{background:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(31,43,214,.28)}
+
+/* quiz */
+.quiz{max-width:640px;margin:0 auto}
+.qbar{display:flex;align-items:center;gap:12px;margin:4px 0 6px}
+.qbar .back{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:20px;color:var(--ink-2)}
+.qbar .back[disabled]{visibility:hidden}
+.qbar .count{font-size:14px;color:var(--ink-3);font-weight:600;margin-left:auto}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress > div{height:100%;background:var(--brand);border-radius:99px;transition:width .3s ease}
+.encourage{font-size:13.5px;color:var(--ok);font-weight:600;min-height:20px;margin-top:8px}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 18px;margin-top:10px}
+.qcat{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--brand)}
+.qtext{font-size:21px;font-weight:700;line-height:1.3;margin:8px 0 4px;letter-spacing:-.3px}
+.qvisual{display:flex;justify-content:center;align-items:center;margin:16px 0 6px;color:var(--ink)}
+.qvisual .seq{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.qvisual .seq > *{width:56px;height:56px}
+.qvisual .q{width:56px;height:56px;border:2px dashed var(--ink-3);border-radius:10px;display:grid;place-items:center;font-weight:800;color:var(--ink-3);font-size:22px}
+.qvisual .matrix{display:grid;grid-template-columns:repeat(3,56px);gap:6px}
+.qvisual .matrix > div{width:56px;height:56px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center}
+.qvisual .matrix svg{width:36px;height:36px}
+.opts{display:grid;gap:10px;margin-top:18px}
+.opts.grid{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:12px;min-height:58px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;text-align:left;font-size:17px;font-weight:600;transition:border-color .12s,background .12s}
+.opt .k{flex:none;width:28px;height:28px;border-radius:8px;background:var(--bg);color:var(--ink-3);display:grid;place-items:center;font-size:13px;font-weight:700}
+.opt.visual{justify-content:center;min-height:92px;position:relative}
+.opt.visual .k{position:absolute;top:8px;left:8px}
+.opt.visual svg{width:56px;height:56px}
+.opt.selected{border-color:var(--brand);background:var(--brand-soft)}
+.opt.selected .k{background:var(--brand);color:#fff}
+.skip{display:block;margin:14px auto 0}
+.kbd-hint{display:none;text-align:center;font-size:12.5px;color:var(--ink-3);margin-top:6px}
+
+/* calculating */
+.center{max-width:480px;margin:0 auto;text-align:center;padding-top:40px}
+.spinner{width:72px;height:72px;margin:0 auto 22px;border-radius:50%;border:6px solid var(--brand-soft);border-top-color:var(--brand);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.center h2{font-size:24px;letter-spacing:-.5px}
+.steps{list-style:none;text-align:left;display:grid;gap:12px;margin:24px auto 0;max-width:320px}
+.steps li{display:flex;align-items:center;gap:10px;color:var(--ink-3);font-size:15.5px;transition:color .2s}
+.steps li .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;flex:none}
+.steps li.done{color:var(--ink)}
+.steps li.done .dot{background:var(--ok);border-color:var(--ok);color:#fff}
+
+/* gate */
+.gate{max-width:480px;margin:0 auto;padding-top:8px}
+.done-badge{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--ok);background:var(--ok-soft);padding:6px 12px;border-radius:999px}
+.gate h2{font-size:28px;line-height:1.15;letter-spacing:-.8px;margin:12px 0 8px}
+.gate p.sub{color:var(--ink-2);font-size:16.5px}
+.locked{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin:18px 0;overflow:hidden}
+.locked .row{display:flex;justify-content:space-between;align-items:flex-end}
+.locked .lbl{font-size:13px;color:var(--ink-3);font-weight:600}
+.locked .blur{filter:blur(9px);user-select:none;font-size:44px;font-weight:800;color:var(--brand);letter-spacing:-1px;line-height:1}
+.locked .curve{filter:blur(4px);margin-top:6px;opacity:.8}
+.locked .curve svg{width:100%;height:auto;max-height:84px;display:block}
+.locked .teaser{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink-2);display:grid;gap:6px}
+.locked .teaser b{color:var(--ink)}
+.lock-icon{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;background:var(--brand-soft);display:grid;place-items:center;font-size:16px}
+form.signup{display:grid;gap:10px}
+.field{position:relative}
+.field input{width:100%;height:58px;border:2px solid var(--line);border-radius:14px;padding:0 16px;font-size:17px;background:#fff;outline:none;transition:border-color .15s}
+.field input:focus{border-color:var(--brand)}
+.field input.err{border-color:var(--warn)}
+.field input.ok{border-color:var(--ok)}
+.flabel{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:-4px}
+.msg{font-size:14px;min-height:0}
+.msg.err{color:var(--warn)}
+.msg button{color:var(--brand);font-weight:700;text-decoration:underline}
+.trust{display:flex;justify-content:center;gap:18px;margin-top:14px;font-size:14px;font-weight:600;color:var(--ink-2)}
+.trust span{display:inline-flex;align-items:center;gap:5px}
+.trust .ic{width:16px;height:16px;color:var(--ok)}
+.done-badge .ic{width:15px;height:15px}
+.lock-icon .ic{width:17px;height:17px;color:var(--brand)}
+.tz{display:flex;align-items:center;gap:10px}
+.tz .ic{width:18px;height:18px;flex:none}
+.legal{font-size:12px;color:var(--ink-3);margin-top:12px;text-align:center}
+.legal a{color:inherit}
+.why{margin-top:14px;font-size:13.5px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.why summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.why p{margin-top:6px}
+
+/* results */
+.results{max-width:640px;margin:0 auto}
+.acct{display:flex;align-items:center;gap:10px;background:var(--ok-soft);color:#0b6b36;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600;margin-bottom:14px;overflow-wrap:anywhere}
+.score-card{background:linear-gradient(160deg,#1f2bd6,#4a2fd6);color:#fff;border-radius:20px;padding:24px 20px;text-align:center;box-shadow:0 12px 30px rgba(31,43,214,.3)}
+.score-card .lbl{opacity:.85;font-size:14px;font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+.score-card .iq{font-size:76px;font-weight:800;letter-spacing:-3px;line-height:1;margin:6px 0}
+.score-card .band{display:inline-block;background:rgba(255,255,255,.16);padding:6px 14px;border-radius:999px;font-weight:700;font-size:15px}
+.score-card .pct{margin-top:14px;font-size:17px}
+.score-card .pct b{font-size:20px}
+.score-card .range{margin-top:8px;font-size:13.5px;opacity:.8}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:14px;box-shadow:var(--shadow)}
+.panel h3{font-size:16px;margin-bottom:12px}
+.bell svg{width:100%;height:auto;display:block}
+.bars{display:grid;gap:12px}
+.bar-row .top{display:flex;justify-content:space-between;font-size:14.5px;font-weight:600;margin-bottom:5px}
+.bar-row .top span{color:var(--ink-3);font-weight:600}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar > div{height:100%;background:var(--brand);border-radius:99px;width:0;transition:width .8s ease}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.stats b{display:block;font-size:22px}
+.stats span{font-size:12.5px;color:var(--ink-3)}
+.actions{display:grid;gap:10px;margin-top:16px}
+.btn.secondary{background:#fff;color:var(--brand);border:2px solid var(--brand);box-shadow:none}
+.btn.secondary:hover{background:var(--brand-soft)}
+.toast{position:fixed;left:50%;bottom:calc(24px + var(--safe-b));transform:translate(-50%,40px);opacity:0;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;transition:.2s;z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{font-size:12px;color:var(--ink-3);text-align:center;padding:18px 20px calc(18px + var(--safe-b))}
+
+/* debug funnel panel (?debug=1) */
+.debug{position:fixed;right:10px;top:10px;z-index:99;background:#111;color:#cfe;font:12px/1.5 ui-monospace,Menlo,monospace;padding:10px 12px;border-radius:10px;max-width:260px;opacity:.92}
+.debug button{color:#9cf;text-decoration:underline;margin-top:6px}
+
+/* desktop */
+@media (min-width:860px){
+  header.top{padding:22px 32px}
+  main{padding:0 32px 40px}
+  .hero{grid-template-columns:1.1fr .9fr;align-items:center;gap:56px;padding:56px 56px}
+  .hero h1{font-size:64px;letter-spacing:-2.4px}
+  .hero p.sub{font-size:22px}
+  .chips{max-width:440px}
+  .hero .btn.cta{max-width:340px}
+  .cta-note{justify-content:flex-start}
+  .sample{transform:rotate(2deg);padding:24px}
+  .cats{margin-top:22px}
+  .cat{display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;font-size:15px}
+  .cat .ico{margin:0}
+  .flow3{padding:20px}
+  .flow3 div{font-size:14.5px}
+  .sticky-cta{display:none}
+  .qcard{padding:30px 30px}
+  .qtext{font-size:24px}
+  .opt:hover{border-color:#b9bff5}
+  .kbd-hint{display:block}
+  .center{padding-top:80px}
+  .gate{padding-top:30px}
+  .results .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .results .grid2 .panel{margin-top:14px}
+}
+@media (max-width:859px) and (max-height:780px){
+  .locked .curve{display:none}
+  .gate h2{font-size:25px;margin:8px 0 6px}
+  .locked{padding:14px;margin:12px 0}
+  .locked .teaser{margin-top:8px;padding-top:8px}
+}
+@media (max-width:370px){
+  .hero h1{font-size:38px}
+  .cats{grid-template-columns:repeat(2,1fr)}
+  .qtext{font-size:19px}
+  .opt{font-size:16px}
+}
+
+/* A/B TEST v1: question 1 sits in the hero instead of the Start button */
+.lq{background:#fff;color:var(--ink);border-radius:18px;padding:16px 14px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.lq-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--brand)}
+.lq-top span:last-child{color:var(--ink-3);text-transform:none;letter-spacing:0;font-weight:600}
+.lq-text{font-size:18px;font-weight:800;margin:6px 0 10px;letter-spacing:-.2px}
+.lq .qvisual{margin:0 0 10px}
+.lq .qvisual .matrix{grid-template-columns:repeat(3,44px);gap:5px}
+.lq .qvisual .matrix > div,.lq .qvisual .q{width:44px!important;height:44px!important}
+.lq .qvisual .matrix svg{width:28px;height:28px}
+.lq .opts{grid-template-columns:repeat(4,1fr);gap:8px;margin-top:0}
+.lq .opt.visual{min-height:64px;padding:6px}
+.lq .opt.visual svg{width:40px;height:40px}
+.lq .opt.visual .k{width:20px;height:20px;font-size:11px;top:4px;left:4px;border-radius:6px}
+.lq-hint{text-align:center;font-size:13px;color:var(--ink-3);margin-top:10px;font-weight:600}
+@media (max-width:859px) and (max-height:720px){
+  .lq{padding:12px 12px 10px} .lq-text{font-size:16px;margin:4px 0 8px}
+  .lq .qvisual .matrix{grid-template-columns:repeat(3,34px);gap:4px}
+  .lq .qvisual .matrix > div,.lq .qvisual .q{width:34px!important;height:34px!important}
+  .lq .qvisual .matrix svg{width:22px;height:22px}
+  .lq .opt.visual{min-height:54px} .lq .opt.visual svg{width:32px;height:32px} .lq-hint{display:none}
+}
+@media (min-width:860px){ .lq{max-width:420px} .lq .opt:hover{border-color:#b9bff5} }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="logo"><div class="mark">IQ</div><span>IQ<b>ly</b></span></div>
+    <div class="top-meta" id="topMeta">Free online IQ test</div>
+  </header>
+
+  <main>
+    <!-- 1. LANDING: matches the ad promise ("free", "iq test") -->
+    <section class="screen" id="s-landing">
+      <div class="hero">
+        <div class="deco"><svg style="width:90px;top:-14px;right:-10px" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="3"/></svg><svg style="width:70px;bottom:18%;left:-18px;transform:rotate(-14deg)" viewBox="0 0 40 40"><polygon points="20,4 36,34 4,34" fill="none" stroke="currentColor" stroke-width="3"/></svg><svg style="width:54px;top:40%;right:8%;transform:rotate(18deg)" viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="3"/></svg><svg style="width:46px;bottom:-8px;right:34%" viewBox="0 0 40 40"><polygon points="20,3 37,20 20,37 3,20" fill="none" stroke="currentColor" stroke-width="3"/></svg></div>
+        <div class="hero-copy">
+          <span class="pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Free &middot; No signup to start</span>
+          <h1 id="headline">Free <em>IQ Test</em></h1>
+          <p class="sub" id="subhead">How smart are you, really?</p>
+          <div class="chips">
+            <div class="chip"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><b>20</b><span>questions</span></div>
+            <div class="chip"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><b>5 min</b><span>to finish</span></div>
+            <div class="chip"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg><b>Instant</b><span>score</span></div>
+          </div>
+          <div id="heroCta">
+            <div class="lq" id="landingQ" aria-label="Question 1"></div><!-- v1: replaces the Start button -->
+            <div class="cta-note"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 100% free</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> No credit card</span></div>
+          </div>
+        </div>
+        <div class="sample" aria-hidden="true">
+          <span class="tag">Sample report</span>
+          <div class="lbl">IQ score</div>
+          <div class="big"><b>124</b><span>Top 5%</span></div>
+          <svg class="curve" viewBox="0 0 300 76" aria-hidden="true"><path d="M6,70 L6.0,69.3 L10.8,69.1 L15.6,68.8 L20.4,68.4 L25.2,68.0 L30.0,67.4 L34.8,66.6 L39.6,65.7 L44.4,64.7 L49.2,63.4 L54.0,61.9 L58.8,60.1 L63.6,58.1 L68.4,55.9 L73.2,53.3 L78.0,50.5 L82.8,47.5 L87.6,44.2 L92.4,40.8 L97.2,37.2 L102.0,33.6 L106.8,30.0 L111.6,26.4 L116.4,23.0 L121.2,19.9 L126.0,17.1 L130.8,14.6 L135.6,12.6 L140.4,11.2 L145.2,10.3 L150.0,10.0 L154.8,10.3 L159.6,11.2 L164.4,12.6 L169.2,14.6 L174.0,17.1 L178.8,19.9 L183.6,23.0 L188.4,26.4 L193.2,30.0 L198.0,33.6 L202.8,37.2 L207.6,40.8 L212.4,44.2 L217.2,47.5 L222.0,50.5 L226.8,53.3 L226.8,70 Z" fill="#1f2bd6" opacity=".14"/><path d="M6.0,69.3 L10.8,69.1 L15.6,68.8 L20.4,68.4 L25.2,68.0 L30.0,67.4 L34.8,66.6 L39.6,65.7 L44.4,64.7 L49.2,63.4 L54.0,61.9 L58.8,60.1 L63.6,58.1 L68.4,55.9 L73.2,53.3 L78.0,50.5 L82.8,47.5 L87.6,44.2 L92.4,40.8 L97.2,37.2 L102.0,33.6 L106.8,30.0 L111.6,26.4 L116.4,23.0 L121.2,19.9 L126.0,17.1 L130.8,14.6 L135.6,12.6 L140.4,11.2 L145.2,10.3 L150.0,10.0 L154.8,10.3 L159.6,11.2 L164.4,12.6 L169.2,14.6 L174.0,17.1 L178.8,19.9 L183.6,23.0 L188.4,26.4 L193.2,30.0 L198.0,33.6 L202.8,37.2 L207.6,40.8 L212.4,44.2 L217.2,47.5 L222.0,50.5 L226.8,53.3 L231.6,55.9 L236.4,58.1 L241.2,60.1 L246.0,61.9 L250.8,63.4 L255.6,64.7 L260.4,65.7 L265.2,66.6 L270.0,67.4 L274.8,68.0 L279.6,68.4 L284.4,68.8 L289.2,69.1 L294.0,69.3" fill="none" stroke="#1f2bd6" stroke-width="2.5"/><circle cx="226.8" cy="53.3" r="5" fill="#141626"/><line x1="6" x2="294" y1="70.5" y2="70.5" stroke="#e4e6f0" stroke-width="1.5"/></svg>
+          <div class="mini-bars">
+            <div>Logic<i style="--w:86%;--c:#7c3aed"></i></div>
+            <div>Numbers<i style="--w:72%;--c:#2563eb"></i></div>
+            <div>Patterns<i style="--w:91%;--c:#0d9488"></i></div>
+            <div>Spatial<i style="--w:64%;--c:#d97706"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cats">
+        <div class="cat" style="--c:#7c3aed"><div class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></div>Logic</div>
+        <div class="cat" style="--c:#2563eb"><div class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg></div>Numbers</div>
+        <div class="cat" style="--c:#0d9488"><div class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><circle cx="17.5" cy="6.5" r="3.5"/><path d="M6.5 13.5 10 20H3z"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>Patterns</div>
+        <div class="cat" style="--c:#d97706"><div class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8l-9-5-9 5v8l9 5z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg></div>Spatial</div>
+      </div>
+
+      <div class="flow3">
+        <div><div class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>Take the test</div>
+        <div><div class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>Free account</div>
+        <div><div class="ico"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></div>See your IQ</div>
+      </div>
+      <p class="disclaimer">An estimate for self-assessment, not a clinical test.</p>
+      <div class="sticky-cta" id="stickyCta"><button class="btn cta" data-action="start">Start the free test &rarr;</button></div>
+    </section>
+
+    <!-- 2. QUIZ: one question per screen -->
+    <section class="screen" id="s-quiz">
+      <div class="quiz">
+        <div class="qbar">
+          <button class="back" id="backBtn" aria-label="Previous question">←</button>
+          <div class="count" id="qCount">Question 1 of 20</div>
+        </div>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div id="qProgress"></div></div>
+        <div class="encourage" id="encourage"></div>
+        <div class="qcard" id="qCard"></div>
+        <button class="link-btn skip" id="skipBtn">Not sure? Skip this one</button>
+        <p class="kbd-hint">Tip: press 1-4 or A-D to answer</p>
+      </div>
+    </section>
+
+    <!-- 3. CALCULATING -->
+    <section class="screen" id="s-calc">
+      <div class="center">
+        <div class="spinner"></div>
+        <h2>Scoring your test…</h2>
+        <ul class="steps" id="calcSteps">
+          <li><span class="dot">✓</span><span>Checking your 20 answers</span></li>
+          <li><span class="dot">✓</span><span>Comparing with the IQ scale</span></li>
+          <li><span class="dot">✓</span><span>Building your breakdown</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. SIGNUP GATE: email only -->
+    <section class="screen" id="s-gate">
+      <div class="gate">
+        <span class="done-badge" id="gateBadge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Test complete</span>
+        <h2 id="gateTitle">Your IQ score is ready</h2>
+        <p class="sub" id="gateSub">Enter your email to unlock it.</p>
+
+        <div class="locked" id="lockedCard">
+          <div class="lock-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+          <div class="row">
+            <div>
+              <div class="lbl">Your IQ score</div>
+              <div class="blur">???</div>
+            </div>
+          </div>
+          <div class="curve" id="gateCurve"></div>
+          <div class="teaser" id="gateTeaser"></div>
+        </div>
+
+        <form class="signup" id="signupForm" novalidate>
+          <label class="flabel" for="email">Your email</label>
+          <div class="field">
+            <input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="you@example.com" required>
+          </div>
+          <div class="msg" id="emailMsg" aria-live="polite"></div>
+          <button class="btn" type="submit" id="signupBtn">See my score →</button>
+        </form>
+        <div class="trust">
+          <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Free</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> No password</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> No spam</span>
+        </div>
+        <p class="legal">By continuing you agree to IQly's <a href="#" onclick="return false">Terms</a> and <a href="#" onclick="return false">Privacy Policy</a>.</p>
+      </div>
+    </section>
+
+    <!-- 5. RESULTS -->
+    <section class="screen" id="s-results">
+      <div class="results">
+        <div class="acct" id="acctNote">✓ Account created</div>
+        <div class="score-card">
+          <div class="lbl">Your estimated IQ</div>
+          <div class="iq" id="rIq">--</div>
+          <div class="band" id="rBand">--</div>
+          <div class="pct" id="rPct"></div>
+          <div class="range" id="rRange"></div>
+        </div>
+        <div class="panel bell">
+          <h3>Where you rank</h3>
+          <div id="rCurve"></div>
+        </div>
+        <div class="grid2">
+          <div class="panel">
+            <h3>Your breakdown</h3>
+            <div class="bars" id="rBars"></div>
+          </div>
+          <div class="panel">
+            <h3>Your test</h3>
+            <div class="stats" id="rStats"></div>
+            <p style="font-size:13.5px;color:var(--ink-2);margin-top:14px" id="rInsight"></p>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn" id="shareBtn">Challenge a friend</button>
+          <button class="btn secondary" id="retakeBtn">Retake the test</button>
+        </div>
+        <p class="disclaimer">This score is an estimate based on 20 questions and is meant for self-assessment, not clinical use.</p>
+      </div>
+    </section>
+  </main>
+  <footer>© IQly · Terms · Privacy · Contact</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   CONFIG - every experiment knob lives here.
+   A Part 2 variant is this file with ONE value changed below.
+   ===================================================================== */
+var CONFIG = {
+  variant: "v1-question-on-landing",   // A/B TEST: the ONLY change vs control is the landing CTA: the Start button is replaced by question 1, answerable in place.
+  // Where the email gate sits: "end" = after the last question, before the score.
+  // A number N = after question N (e.g. 3), framed as "save your progress".
+  gateAfter: "end",
+  questionCount: 20,          // use the first N questions of the bank
+  allowSkip: true,            // "Not sure? Skip this one" link
+  autoAdvance: true,          // tap an answer and move on
+  autoAdvanceDelayMs: 280,
+  progressCurve: 1.3,         // 1 = linear bar, >1 = moves faster early, slower near the end
+  showEncouragement: true,    // small messages at milestones
+  calcDurationMs: 3000,       // length of the "scoring" step
+  gateTeaser: true,           // show real (non-score) facts on the gate: time, strongest area
+  stickyMobileCta: true,
+  // Landing copy, picked by the ?h= URL param so each ad / keyword lands on a matching headline.
+  landing: {
+    default: { h1: 'Free <em>IQ Test</em>', sub: "How smart are you, really?" },
+    iqtest:  { h1: 'The <em>IQ Test</em>', sub: "Find out your IQ in 5 minutes." },
+    free:    { h1: '100% Free <em>IQ Test</em>', sub: "No payment, no catch. Just your score." }
+  }};
+
+var ICON = {clock:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',trophy:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>',chart:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>'};
+var SVG = {
+  arrow: function(deg){ return '<svg viewBox="0 0 40 40"><g transform="rotate('+deg+' 20 20)"><path d="M20 5 L31 18 H24 V35 H16 V18 H9 Z" fill="currentColor"/></g></svg>'; },
+  grid: function(on){ // on: 0=TL 1=TR 2=BR 3=BL
+    var cells=[[3,3],[21,3],[21,21],[3,21]], s='<svg viewBox="0 0 40 40">';
+    cells.forEach(function(c,i){ s+='<rect x="'+c[0]+'" y="'+c[1]+'" width="16" height="16" rx="2" fill="'+(i===on?"currentColor":"none")+'" stroke="currentColor" stroke-width="2"/>'; });
+    return s+'</svg>';
+  },
+  // one shape at centre (cx,cy) with radius r; t: c=circle s=square t=triangle d=diamond
+  shp: function(t,cx,cy,r,solid){
+    var f = solid ? 'fill="currentColor"' : 'fill="none"';
+    if(t==="c") return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" '+f+'/>';
+    if(t==="s") return '<rect x="'+(cx-r)+'" y="'+(cy-r)+'" width="'+(2*r)+'" height="'+(2*r)+'" rx="1" '+f+'/>';
+    if(t==="t") return '<polygon points="'+cx+','+(cy-r)+' '+(cx+r)+','+(cy+r*0.85)+' '+(cx-r)+','+(cy+r*0.85)+'" '+f+'/>';
+    return '<polygon points="'+cx+','+(cy-r)+' '+(cx+r)+','+cy+' '+cx+','+(cy+r)+' '+(cx-r)+','+cy+'" '+f+'/>';
+  },
+  // matrix cell: {t:"c", n:1-3, solid:bool}  or  {lines:["h","v","d1","d2"]}
+  cell: function(sp){
+    var s='<svg viewBox="0 0 40 40"><g stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">';
+    if(sp.lines){
+      var L={h:'M5 20H35',v:'M20 5V35',d1:'M8 8L32 32',d2:'M32 8L8 32'};
+      sp.lines.forEach(function(l){ s+='<path d="'+L[l]+'" fill="none"/>'; });
+    } else {
+      var n=sp.n||1, r=n===1?13:n===2?8:6, xs=n===1?[20]:n===2?[11,29]:[7,20,33];
+      xs.forEach(function(x){ s+=SVG.shp(sp.t,x,20,r,sp.solid); });
+    }
+    return s+'</g></svg>';
+  },
+  letter: function(tf, ch){ return '<svg viewBox="0 0 40 40"><g transform="translate(20 20) '+tf+'"><text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-size="30" font-weight="800" font-family="Arial,Helvetica,sans-serif" fill="currentColor">'+(ch||"R")+'</text></g></svg>'; },
+  squares: function(){ return '<svg viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="32" height="32"/><path d="M14.67 4V36M25.33 4V36M4 14.67H36M4 25.33H36"/></g></svg>'; }
+};
+function seq(items){ return '<div class="seq">'+items.join("")+'<div class="q">?</div></div>'; }
+function matrix(cells){ return '<div class="matrix">'+cells.map(function(c){ return "<div>"+SVG.cell(c)+"</div>"; }).join("")+'<div class="q" style="width:56px;height:56px">?</div></div>'; }
+function cells(arr){ return arr.map(SVG.cell); }
+function big(svg){ return '<div style="width:96px;height:96px">'+svg+'</div>'; }
+
+/* =====================================================================
+   QUESTION BANK
+   Structure follows the 4 item types of ICAR, the open research IQ test
+   (matrix reasoning, number/letter series, verbal reasoning, spatial
+   rotation): 5 of each. Matrices follow the Raven's format (3x3, find the
+   missing cell). Rules:
+   - every question is answerable in under ~30s, max ~20 words of text
+   - difficulty climbs in a saw-tooth (1 -> 5) with an easy "breather" after
+     hard ones; types rotate so no two in a row are the same kind
+   - right answers spread evenly: 5 x A, 5 x B, 5 x C, 5 x D
+   lvl = my difficulty estimate (1 easy - 5 hard), to recalibrate with real data
+   ===================================================================== */
+var C=function(t,n,solid){ return {t:t,n:n||1,solid:!!solid}; }, Ln=function(){ return {lines:[].slice.call(arguments)}; };
+var QUESTIONS = [
+  // 1 - pattern, lvl 1: each row repeats one shape
+  { cat:"patterns", lvl:1, text:"Which shape completes the grid?", visual:matrix([C("c"),C("c"),C("c"),C("s"),C("s"),C("s"),C("d"),C("d")]),
+    options:cells([C("c"),C("d"),C("t"),C("s")]), answer:1, isVisual:true },
+  // 2 - numbers, lvl 1: x2
+  { cat:"numbers", lvl:1, text:"What comes next?<br>2, 4, 8, 16, ?", options:["24","30","32","36"], answer:2 },
+  // 3 - logic, lvl 1: analogy
+  { cat:"logic", lvl:1, text:"Book is to reading as fork is to…", options:["Drawing","Writing","Stirring","Eating"], answer:3 },
+  // 4 - spatial, lvl 1: arrow turns 90deg clockwise each step
+  { cat:"spatial", lvl:1, text:"Which arrow comes next?", visual:seq([SVG.arrow(0),SVG.arrow(90),SVG.arrow(180)]),
+    options:[SVG.arrow(270),SVG.arrow(0),SVG.arrow(90),SVG.arrow(45)], answer:0, isVisual:true },
+  // 5 - pattern, lvl 2: count grows 1,2,3 across each row
+  { cat:"patterns", lvl:2, text:"Which shape completes the grid?", visual:matrix([C("c",1),C("c",2),C("c",3),C("s",1),C("s",2),C("s",3),C("t",1),C("t",2)]),
+    options:cells([C("t",2),C("t",3),C("s",3),C("t",1)]), answer:1, isVisual:true },
+  // 6 - numbers, lvl 2: +3 +5 +7 +9 +11
+  { cat:"numbers", lvl:2, text:"What comes next?<br>3, 6, 11, 18, 27, ?", options:["36","35","40","38"], answer:3 },
+  // 7 - logic, lvl 1 (breather): odd one out, 3D vs 2D
+  { cat:"logic", lvl:1, text:"Which one does not belong?", options:["Cube","Square","Triangle","Circle"], answer:0 },
+  // 8 - spatial, lvl 2: black square moves clockwise
+  { cat:"spatial", lvl:2, text:"Which grid comes next?", visual:seq([SVG.grid(0),SVG.grid(1),SVG.grid(2)]),
+    options:[SVG.grid(0),SVG.grid(1),SVG.grid(3),SVG.grid(2)], answer:2, isVisual:true },
+  // 9 - pattern, lvl 3: shapes rotate through each row, last column is filled
+  { cat:"patterns", lvl:3, text:"Which shape completes the grid?", visual:matrix([C("c"),C("s"),C("t",1,true),C("s"),C("t"),C("c",1,true),C("t"),C("c")]),
+    options:cells([C("s"),C("c",1,true),C("t",1,true),C("s",1,true)]), answer:3, isVisual:true },
+  // 10 - numbers, lvl 2: divide by 3
+  { cat:"numbers", lvl:2, text:"What comes next?<br>81, 27, 9, 3, ?", options:["1","0","2","1.5"], answer:0 },
+  // 11 - logic, lvl 3: syllogism
+  { cat:"logic", lvl:3, text:"All bloops are razzies. All razzies are lazzies. Are all bloops lazzies?", options:["No","Yes","Can't tell"], answer:1 },
+  // 12 - spatial, lvl 3: rotated, not mirrored
+  { cat:"spatial", lvl:3, text:"Which one is the R turned, not flipped?", visual:'<div style="width:64px;height:64px">'+SVG.letter("")+'</div>',
+    options:[SVG.letter("scale(-1 1)"),SVG.letter("rotate(90) scale(-1 1)"),SVG.letter("rotate(90)"),SVG.letter("scale(1 -1)")], answer:2, isVisual:true },
+  // 13 - pattern, lvl 3: column 1 + column 2 = column 3 (lines add up)
+  { cat:"patterns", lvl:3, text:"Which shape completes the grid?", visual:matrix([Ln("h"),Ln("v"),Ln("h","v"),Ln("d1"),Ln("d2"),Ln("d1","d2"),Ln("v"),Ln("d1")]),
+    options:cells([Ln("v","d2"),Ln("v","d1"),Ln("h","d1"),Ln("v")]), answer:1, isVisual:true },
+  // 14 - numbers (letter series), lvl 3: A=1 C=3 F=6 J=10 O=15 -> U=21 (+2 +3 +4 +5 +6)
+  { cat:"numbers", lvl:3, text:"Which letter comes next?<br>A, C, F, J, O, ?", options:["T","V","U","S"], answer:2 },
+  // 15 - logic, lvl 3: ordering
+  { cat:"logic", lvl:3, text:"Dan is older than Ann. Ann is older than Ben. Ben is older than Cal. Who is second oldest?", options:["Dan","Ben","Cal","Ann"], answer:3 },
+  // 16 - spatial, lvl 4: turn F 90 degrees clockwise
+  { cat:"spatial", lvl:4, text:"Turn the F a quarter turn clockwise. Which do you get?", visual:'<div style="width:64px;height:64px">'+SVG.letter("","F")+'</div>',
+    options:[SVG.letter("rotate(-90)","F"),SVG.letter("rotate(90)","F"),SVG.letter("rotate(90) scale(-1 1)","F"),SVG.letter("rotate(180)","F")], answer:1, isVisual:true },
+  // 17 - pattern, lvl 5: lines in column 3 = lines in only ONE of columns 1 and 2 (shared lines cancel)
+  { cat:"patterns", lvl:5, text:"Which shape completes the grid?", visual:matrix([Ln("h","v"),Ln("v"),Ln("h"),Ln("d1","h"),Ln("h","d2"),Ln("d1","d2"),Ln("v","d1"),Ln("d1","h")]),
+    options:cells([Ln("v","h","d1"),Ln("d1"),Ln("v"),Ln("v","h")]), answer:3, isVisual:true },
+  // 18 - numbers, lvl 4: +1 +2 +4 +8 +16
+  { cat:"numbers", lvl:4, text:"What comes next?<br>2, 3, 5, 9, 17, ?", options:["33","25","31","34"], answer:0 },
+  // 19 - logic, lvl 4: what must be true
+  { cat:"logic", lvl:4, text:"Some cats are black. All black things absorb heat. Which must be true?", options:["Some cats absorb heat","All cats absorb heat","No cats absorb heat","Only black cats absorb heat"], answer:0 },
+  // 20 - spatial, lvl 4: count all squares in a 3x3 grid = 9 + 4 + 1 = 14
+  { cat:"spatial", lvl:4, text:"How many squares are in this picture?", visual:big(SVG.squares()), options:["9","12","14","16"], answer:2 }
+];
+var CAT_COLOR = { patterns:"#0d9488", numbers:"#2563eb", logic:"#7c3aed", spatial:"#d97706" };
+var CAT_LABEL = { patterns:"Patterns", numbers:"Numbers", logic:"Logic", spatial:"Spatial" };
+
+/* =====================================================================
+   FUNNEL TRACKING - every step logs an event, so each A/B test can be read
+   at step level (start rate, completion rate, gate CVR), not just final CVR.
+   Stored in localStorage; in production this would go to GA4 / a data layer.
+   ===================================================================== */
+var params = new URLSearchParams(location.search);
+var SESSION = Math.random().toString(36).slice(2,10);
+function track(name, data){
+  var ev = { e:name, t:Date.now(), v:CONFIG.variant, s:SESSION, src: params.get("utm_source")||params.get("h")||"direct" };
+  if(data) for(var k in data) ev[k]=data[k];
+  try{ var log = JSON.parse(localStorage.getItem("iqly_events")||"[]"); log.push(ev); localStorage.setItem("iqly_events", JSON.stringify(log.slice(-2000))); }catch(e){}
+  window.dataLayer = window.dataLayer || []; window.dataLayer.push(ev);
+  if(params.get("debug")) renderDebug();
+}
+
+/* ===================================================================== STATE */
+var QS = QUESTIONS.slice(0, CONFIG.questionCount);
+var N = QS.length;
+var state = load() || fresh();
+function fresh(){ return { step:"landing", q:0, answers:Array(N).fill(null), startedAt:null, finishedAt:null, email:null, gatePassed:false }; }
+function save(){ try{ localStorage.setItem("iqly_state_"+CONFIG.variant, JSON.stringify(state)); }catch(e){} }
+function load(){ try{ var s=JSON.parse(localStorage.getItem("iqly_state_"+CONFIG.variant)); if(s && s.answers && s.answers.length===N) return s; }catch(e){} return null; }
+
+var $ = function(id){ return document.getElementById(id); };
+function show(step){
+  state.step = step; save();
+  document.querySelectorAll(".screen").forEach(function(s){ s.classList.remove("active"); });
+  $("s-"+step).classList.add("active");
+  window.scrollTo(0,0);
+  $("topMeta").textContent = step==="quiz" ? "Free IQ test · ~5 min" : step==="results" ? (state.email||"") : "Free online IQ test";
+}
+
+/* ===================================================================== LANDING */
+function initLanding(){
+  var key = params.get("h") || (/(^|\s)free(\s|$)/i.test(params.get("utm_term")||"") ? "free" : (params.get("utm_term") ? "iqtest" : "default"));
+  var copy = CONFIG.landing[key] || CONFIG.landing["default"];
+  $("headline").innerHTML = copy.h1; $("subhead").textContent = copy.sub;
+  document.querySelectorAll('[data-action="start"]').forEach(function(b){ b.onclick = startQuiz; });
+  if(CONFIG.stickyMobileCta && "IntersectionObserver" in window){
+    new IntersectionObserver(function(en){ $("stickyCta").classList.toggle("show", !en[0].isIntersecting && state.step==="landing"); }).observe($("heroCta"));
+  }
+  track("landing_view", { headline:key });
+}
+function startQuiz(keepAccount){
+  var email = keepAccount===true ? state.email : null;
+  state = fresh(); state.startedAt = Date.now();
+  if(email){ state.email = email; state.gatePassed = true; }
+  track("quiz_start");
+  show("quiz"); renderQ();
+}
+
+/* ===================================================================== QUIZ */
+var locked = false;
+function renderQ(){
+  var i = state.q, q = QS[i];
+  $("qCount").textContent = "Question "+(i+1)+" of "+N;
+  // Fast-to-slow progress (Villar et al. 2013 meta-analysis: fast-to-slow bars reduce breakoff, slow-to-fast increase it)
+  $("qProgress").style.width = (100*(1-Math.pow(1-i/N, CONFIG.progressCurve)))+"%";
+  $("backBtn").disabled = i===0;
+  $("skipBtn").style.display = CONFIG.allowSkip ? "" : "none";
+  var keys = ["A","B","C","D"];
+  var html = '<div class="qcat">'+CAT_LABEL[q.cat]+'</div><div class="qtext">'+q.text+'</div>';
+  if(q.visual) html += '<div class="qvisual">'+q.visual+'</div>';
+  html += '<div class="opts'+(q.isVisual?" grid":(q.options.every(function(o){return o.length<=8;})?" grid":""))+'">';
+  q.options.forEach(function(o,k){
+    html += '<button class="opt'+(q.isVisual?" visual":"")+(state.answers[i]===k?" selected":"")+'" data-k="'+k+'" aria-label="Option '+keys[k]+'"><span class="k">'+keys[k]+'</span>'+o+'</button>';
+  });
+  html += '</div>';
+  $("qCard").innerHTML = html;
+  $("qCard").querySelectorAll(".opt").forEach(function(b){ b.onclick = function(){ choose(+b.dataset.k); }; });
+  $("encourage").textContent = CONFIG.showEncouragement ? encouragement(i) : "";
+  locked = false;
+}
+function encouragement(i){
+  if(i===Math.floor(N/4)) return "Nice start. You're a quarter of the way through.";
+  if(i===Math.floor(N/2)) return "Halfway there. Keep going!";
+  if(i===N-5) return "Only 5 questions left.";
+  if(i===N-1) return "Last question!";
+  return "";
+}
+function choose(k){
+  if(locked) return; locked = true;
+  state.answers[state.q] = k; save();
+  $("qCard").querySelectorAll(".opt").forEach(function(b){ b.classList.toggle("selected", +b.dataset.k===k); });
+  track("q_answered", { q:state.q+1, skipped:k===-1 });
+  setTimeout(next, CONFIG.autoAdvance ? CONFIG.autoAdvanceDelayMs : 0);
+}
+function next(){
+  var answeredN = state.q+1;
+  if(CONFIG.gateAfter!=="end" && answeredN===CONFIG.gateAfter && !state.gatePassed){ state.q++; save(); return openGate(); }
+  if(state.q < N-1){ state.q++; save(); renderQ(); }
+  else finishQuiz();
+}
+$("skipBtn").onclick = function(){ choose(-1); };
+$("backBtn").onclick = function(){ if(state.q>0){ state.q--; save(); renderQ(); track("q_back",{q:state.q+1}); } };
+document.addEventListener("keydown", function(e){
+  if(state.step!=="quiz") return;
+  var map = {"1":0,"2":1,"3":2,"4":3,"a":0,"b":1,"c":2,"d":3};
+  var k = map[e.key.toLowerCase()];
+  if(k!==undefined && k < QS[state.q].options.length) choose(k);
+});
+function finishQuiz(){
+  state.finishedAt = Date.now();
+  $("qProgress").style.width = "100%";
+  track("quiz_complete", { secs: Math.round((state.finishedAt-state.startedAt)/1000) });
+  show("calc");
+  var lis = $("calcSteps").querySelectorAll("li"), step = CONFIG.calcDurationMs/(lis.length+1);
+  lis.forEach(function(li){ li.classList.remove("done"); });
+  lis.forEach(function(li,i){ setTimeout(function(){ li.classList.add("done"); }, step*(i+1)); });
+  setTimeout(function(){ state.gatePassed ? showResults() : openGate(); }, CONFIG.calcDurationMs);
+}
+
+/* ===================================================================== SCORING */
+function score(){
+  var correct=0, byCat={};
+  QS.forEach(function(q,i){
+    byCat[q.cat] = byCat[q.cat] || {c:0,n:0}; byCat[q.cat].n++;
+    if(state.answers[i]===q.answer){ correct++; byCat[q.cat].c++; }
+  });
+  // Linear map onto the standard IQ scale (mean 100, SD 15). 11/20 correct = 100.
+  // Placeholder norms: in production I'd recalibrate from real score distribution after ~1k completions.
+  var scaled = Math.round(100 + (correct - 11) * 3.6 * (20/N));
+  var iq = Math.max(70, Math.min(145, scaled));
+  var pct = Math.round(normCdf((iq-100)/15)*100);
+  pct = Math.max(1, Math.min(99, pct));
+  return { correct:correct, iq:iq, pct:pct, byCat:byCat };
+}
+function normCdf(z){ // Abramowitz-Stegun approximation
+  var t=1/(1+0.2316419*Math.abs(z)), d=0.3989423*Math.exp(-z*z/2);
+  var p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));
+  return z>0 ? 1-p : p;
+}
+function band(iq){
+  if(iq>=130) return "Very superior"; if(iq>=120) return "Superior"; if(iq>=110) return "High average";
+  if(iq>=90) return "Average"; if(iq>=80) return "Low average"; return "Below average";
+}
+function bellSvg(iq, opts){
+  opts = opts||{};
+  var W=600,H=200,pad=30,minX=55,maxX=145;
+  function x(v){ return pad+(v-minX)/(maxX-minX)*(W-2*pad); }
+  function y(v){ return H-34-Math.exp(-Math.pow((v-100)/15,2)/2)*(H-60); }
+  var d="M"+x(minX)+","+y(minX), fill="M"+x(minX)+","+(H-34);
+  for(var v=minX; v<=maxX; v+=1){ d+=" L"+x(v).toFixed(1)+","+y(v).toFixed(1); if(v<=iq) fill+=" L"+x(v).toFixed(1)+","+y(v).toFixed(1); }
+  fill+=" L"+x(iq).toFixed(1)+","+(H-34)+" Z";
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Bell curve with your score marked">';
+  if(!opts.hideMarker) s+='<path d="'+fill+'" fill="#1f2bd6" opacity=".16"/>';
+  s+='<path d="'+d+'" fill="none" stroke="#1f2bd6" stroke-width="3"/>';
+  s+='<line x1="'+pad+'" x2="'+(W-pad)+'" y1="'+(H-34)+'" y2="'+(H-34)+'" stroke="#e4e6f0" stroke-width="2"/>';
+  [70,85,100,115,130].forEach(function(t){ s+='<text x="'+x(t)+'" y="'+(H-12)+'" text-anchor="middle" font-size="14" fill="#8a8fa8">'+t+'</text>'; });
+  if(!opts.hideMarker){
+    s+='<line x1="'+x(iq)+'" x2="'+x(iq)+'" y1="'+(y(iq)-14)+'" y2="'+(H-34)+'" stroke="#141626" stroke-width="2.5" stroke-dasharray="4 4"/>';
+    s+='<circle cx="'+x(iq)+'" cy="'+y(iq)+'" r="7" fill="#141626"/>';
+    s+='<text x="'+x(iq)+'" y="'+(y(iq)-22)+'" text-anchor="middle" font-size="16" font-weight="800" fill="#141626">You: '+iq+'</text>';
+  }
+  return s+'</svg>';
+}
+function fmtTime(ms){ var s=Math.max(1,Math.round(ms/1000)); return Math.floor(s/60)+"m "+(s%60)+"s"; }
+function strongest(byCat){
+  var best=null, bestR=-1;
+  for(var c in byCat){ var r=byCat[c].c/byCat[c].n; if(r>bestR){bestR=r;best=c;} }
+  return CAT_LABEL[best];
+}
+
+/* ===================================================================== GATE */
+function openGate(){
+  var mid = !state.finishedAt;
+  if(mid){
+    $("gateBadge").textContent = "✓ "+state.q+" of "+N+" answered";
+    $("gateTitle").textContent = "Save your progress";
+    $("gateSub").textContent = "Enter your email so your answers and score are saved.";
+    $("signupBtn").textContent = "Save and continue →";
+    $("lockedCard").style.display = "none";
+  } else {
+    var sc = score();
+    $("gateCurve").innerHTML = bellSvg(sc.iq, {hideMarker:true});
+    if(CONFIG.gateTeaser){
+      $("gateTeaser").innerHTML = '<div class="tz" style="color:#2563eb">'+ICON.clock+'<span style="color:var(--ink-2)">Finished in <b>'+fmtTime(state.finishedAt-state.startedAt)+'</b></span></div><div class="tz" style="color:#7c3aed">'+ICON.trophy+'<span style="color:var(--ink-2)">Strongest: <b>'+strongest(sc.byCat)+'</b></span></div><div class="tz" style="color:#0d9488">'+ICON.chart+'<span style="color:var(--ink-2)">Percentile + breakdown <b>inside</b></span></div>';
+    } else $("gateTeaser").style.display = "none";
+  }
+  show("gate");
+  track("gate_view", { position: mid ? "after_q"+state.q : "end" });
+  if(window.matchMedia("(min-width:860px)").matches) setTimeout(function(){ $("email").focus(); }, 300);
+}
+var DOMAINS = ["gmail.com","yahoo.com","hotmail.com","outlook.com","icloud.com","aol.com","live.com","msn.com","protonmail.com","me.com"];
+function lev(a,b){ var m=[],i,j; for(i=0;i<=b.length;i++)m[i]=[i]; for(j=0;j<=a.length;j++)m[0][j]=j;
+  for(i=1;i<=b.length;i++)for(j=1;j<=a.length;j++)m[i][j]=b[i-1]===a[j-1]?m[i-1][j-1]:Math.min(m[i-1][j-1]+1,m[i][j-1]+1,m[i-1][j]+1); return m[b.length][a.length]; }
+function suggest(email){
+  var p=email.split("@"); if(p.length!==2) return null; var d=p[1].toLowerCase();
+  if(DOMAINS.indexOf(d)>-1) return null;
+  for(var i=0;i<DOMAINS.length;i++){ if(lev(d,DOMAINS[i])<=2) return p[0]+"@"+DOMAINS[i]; }
+  return null;
+}
+var typoShown = false;
+$("email").addEventListener("input", function(){ $("email").classList.toggle("ok", /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($("email").value.trim())); $("email").classList.remove("err"); $("emailMsg").textContent=""; $("emailMsg").className="msg"; typoShown=false; });
+$("signupForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var v = $("email").value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){
+    $("email").classList.add("err"); $("emailMsg").className="msg err"; $("emailMsg").textContent="Please enter a valid email so we can save your score.";
+    track("signup_error",{reason:"invalid"}); return;
+  }
+  var s = suggest(v);
+  if(s && !typoShown){
+    typoShown = true;
+    $("emailMsg").className="msg"; $("emailMsg").innerHTML='Did you mean <button type="button" id="fixTypo">'+s+'</button>? Tap to fix, or press the button again to keep yours.';
+    $("fixTypo").onclick=function(){ $("email").value=s; $("emailMsg").textContent=""; track("email_typo_fixed"); };
+    track("email_typo_shown"); return;
+  }
+  // No backend: a real launch would POST to the account API here.
+  state.email = v; state.gatePassed = true; save();
+  track("signup_complete", { position: state.finishedAt ? "end" : "after_q"+state.q });
+  if(state.finishedAt) showResults(); else { show("quiz"); renderQ(); toast("Saved. Let's keep going!"); }
+});
+
+/* ===================================================================== RESULTS */
+function showResults(){
+  var sc = score();
+  $("acctNote").textContent = "✓ Account created. A copy of your results is on its way to "+state.email;
+  $("rIq").textContent = sc.iq;
+  $("rBand").textContent = band(sc.iq);
+  $("rPct").innerHTML = sc.pct>=50 ? "You scored higher than <b>"+sc.pct+"%</b> of people" : "You're in the <b>"+sc.pct+"th</b> percentile";
+  $("rRange").textContent = "Likely range: "+(sc.iq-7)+" to "+(sc.iq+7)+" (a 20-question test has a margin of error)";
+  $("rCurve").innerHTML = bellSvg(sc.iq);
+  var bars="";
+  Object.keys(CAT_LABEL).forEach(function(c){ var b=sc.byCat[c]; if(!b) return;
+    bars+='<div class="bar-row"><div class="top">'+CAT_LABEL[c]+'<span>'+b.c+'/'+b.n+'</span></div><div class="bar"><div style="background:'+CAT_COLOR[c]+'" data-w="'+Math.round(b.c/b.n*100)+'"></div></div></div>'; });
+  $("rBars").innerHTML = bars;
+  $("rStats").innerHTML = '<div><b>'+sc.correct+'/'+N+'</b><span>correct</span></div><div><b>'+fmtTime(state.finishedAt-state.startedAt)+'</b><span>time</span></div><div><b>'+sc.pct+'%</b><span>percentile</span></div>';
+  $("rInsight").textContent = "Your strongest area is "+strongest(sc.byCat)+". The average score is 100, and about 68% of people score between 85 and 115.";
+  show("results");
+  setTimeout(function(){ document.querySelectorAll(".bar > div").forEach(function(d){ d.style.width=d.dataset.w+"%"; }); }, 80);
+  track("results_view", { iq:sc.iq });
+}
+$("shareBtn").onclick = function(){
+  var sc=score(), text="I scored "+sc.iq+" on the free IQly IQ test. Can you beat me?";
+  var url = location.href.split("?")[0]+"?utm_source=share";
+  track("share_click");
+  if(navigator.share){ navigator.share({title:"IQly IQ test",text:text,url:url}).catch(function(){}); }
+  else if(navigator.clipboard){ navigator.clipboard.writeText(text+" "+url).then(function(){ toast("Link copied. Send it to a friend!"); }); }
+  else toast(text);
+};
+$("retakeBtn").onclick = function(){ track("retake_click"); startQuiz(true); };
+function toast(m){ var t=$("toast"); t.textContent=m; t.classList.add("show"); setTimeout(function(){ t.classList.remove("show"); }, 2200); }
+
+/* ===================================================================== DEBUG FUNNEL (?debug=1) */
+function renderDebug(){
+  var log=[]; try{ log=JSON.parse(localStorage.getItem("iqly_events")||"[]"); }catch(e){}
+  var steps=["landing_view","quiz_start","quiz_complete","gate_view","signup_complete","results_view"];
+  var uniq={}; log.forEach(function(ev){ if(ev.v!==CONFIG.variant) return; uniq[ev.e]=uniq[ev.e]||{}; uniq[ev.e][ev.s]=1; });
+  var base = Object.keys(uniq.landing_view||{}).length||1;
+  var html="<b>Funnel · "+CONFIG.variant+"</b><br>";
+  steps.forEach(function(s){ var n=Object.keys(uniq[s]||{}).length; html+=s+": "+n+" ("+Math.round(n/base*100)+"%)<br>"; });
+  html+='<button onclick="localStorage.removeItem(\'iqly_events\');renderDebug()">reset log</button>';
+  var el=$("debug"); if(!el){ el=document.createElement("div"); el.id="debug"; el.className="debug"; document.body.appendChild(el); }
+  el.innerHTML=html;
+}
+
+
+/* A/B TEST v1: render question 1 on the landing page. Tapping an answer starts the test
+   and counts as the Q1 answer, then the quiz opens on question 2. */
+function renderLandingQ(){
+  var q = QS[0], keys=["A","B","C","D"];
+  var h = '<div class="lq-top"><span>'+CAT_LABEL[q.cat]+'</span><span>Question 1 of '+N+'</span></div>'+
+          '<div class="lq-text">'+q.text+'</div>';
+  if(q.visual) h += '<div class="qvisual">'+q.visual+'</div>';
+  h += '<div class="opts">';
+  q.options.forEach(function(o,k){ h += '<button class="opt visual" data-k="'+k+'" aria-label="Option '+keys[k]+'"><span class="k">'+keys[k]+'</span>'+o+'</button>'; });
+  h += '</div><div class="lq-hint">Tap an answer to start</div>';
+  $("landingQ").innerHTML = h;
+  $("landingQ").querySelectorAll(".opt").forEach(function(b){ b.onclick = function(){
+    var k=+b.dataset.k; b.classList.add("selected");
+    setTimeout(function(){
+      state = fresh(); state.startedAt = Date.now();
+      track("quiz_start", { from:"landing_q1" });
+      state.answers[0] = k; track("q_answered", { q:1, skipped:false, from:"landing" });
+      state.q = 1; save(); show("quiz"); renderQ();
+    }, CONFIG.autoAdvanceDelayMs);
+  }; });
+}
+renderLandingQ();
+
+/* ===================================================================== BOOT */
+initLanding();
+if(state.step==="quiz" && state.startedAt && !state.finishedAt){ show("quiz"); renderQ(); track("quiz_resume",{q:state.q+1}); }
+else if(state.step==="results" && state.gatePassed){ showResults(); }
+else if(state.finishedAt && !state.gatePassed){ openGate(); }
+else if(state.step==="gate" && state.startedAt){ openGate(); }
+else show("landing");
+if(params.get("fresh")){ state=fresh(); save(); show("landing"); }
+</script>
+</body>
+</html>

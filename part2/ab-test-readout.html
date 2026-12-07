@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IQly A/B test readout</title>
+<style>
+:root{--brand:#1f2bd6;--ink:#141626;--ink-2:#4a4f68;--ink-3:#8a8fa8;--line:#e4e6f0;--bg:#f6f7fb;--ok:#12a150;--ok-soft:#e7f7ee;--warn:#c2410c;--warn-soft:#fff1e8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;padding:24px 16px}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-size:26px;letter-spacing:-.5px}
+p.sub{color:var(--ink-2);margin:4px 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+h2{font-size:16px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+label{display:block;font-size:12px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px}
+input,select{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;font:inherit;font-size:16px}
+input:focus,select:focus{outline:none;border-color:var(--brand)}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 14px;background:var(--brand);color:#fff;cursor:pointer}
+button.ghost{background:#fff;color:var(--brand);border:2px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.5px}
+.verdict{border-radius:12px;padding:12px 14px;font-weight:600;margin-top:12px}
+.v-ok{background:var(--ok-soft);color:#0b6b35}.v-warn{background:var(--warn-soft);color:var(--warn)}.v-wait{background:#eef0ff;color:var(--brand)}
+.muted{color:var(--ink-3);font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>IQly A/B test readout</h1>
+  <p class="sub">Enter visitors and signups per arm. This page checks the split, computes CVR lift with a 95% interval, and applies the decision rule I set before the test. No data leaves the page.</p>
+
+  <div class="card">
+    <h2>1. Plan (fill before the test starts)</h2>
+    <div class="grid">
+      <div><label for="base">Baseline CVR %</label><input id="base" type="number" step="0.1" value="15"></div>
+      <div><label for="mde">Min. lift worth shipping (relative %)</label><input id="mde" type="number" step="1" value="10"></div>
+      <div><label for="daily">Visitors per day (all arms)</label><input id="daily" type="number" value="2000"></div>
+    </div>
+    <p class="muted" id="plan" style="margin-top:10px"></p>
+  </div>
+
+  <div class="card">
+    <h2>2. Results</h2>
+    <div class="grid">
+      <div><label for="test">Test</label><select id="test">
+        <option value="v1-question-on-landing">Test 1 - question 1 on landing</option>
+        <option value="v2-partial-score-reveal">Test 2 - partial score reveal</option>
+        <option value="v3-12-questions">Test 3 - 12 questions</option></select></div>
+      <div><label for="nA">Control visitors</label><input id="nA" type="number" value="9290"></div>
+      <div><label for="cA">Control signups</label><input id="cA" type="number" value="1395"></div>
+      <div><label for="nB">Variant visitors</label><input id="nB" type="number" value="9330"></div>
+      <div><label for="cB">Variant signups</label><input id="cB" type="number" value="1560"></div>
+    </div>
+    <div class="row"><button id="calc">Read the test</button><button class="ghost" id="local">Load from this browser's event log</button><span class="muted">Numbers above are an example, not real data.</span></div>
+    <div class="scroll"><table style="margin-top:14px" id="tbl"></table></div>
+    <div id="verdict"></div>
+  </div>
+
+  <div class="card">
+    <h2>Decision rule (set before launch)</h2>
+    <p class="muted">1. Split check first: if the visitor split fails the SRM test (p &lt; 0.001), the data is broken. Fix and rerun, don't read it.<br>
+    2. No peeking: read once, when each arm has the planned sample and at least 7 full days have passed.<br>
+    3. Ship only if the 95% interval of the CVR lift is above zero and no step metric guardrail drops.<br>
+    4. Otherwise keep control and write down what we learned.</p>
+  </div>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)};
+function ncdf(z){var t=1/(1+0.2316419*Math.abs(z)),d=0.3989423*Math.exp(-z*z/2),p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p;}
+function pct(x,d){return (x*100).toFixed(d==null?1:d)+"%";}
+function plan(){
+  var p1=+$("base").value/100, p2=p1*(1+ +$("mde").value/100), d=+$("daily").value;
+  var n=Math.ceil(Math.pow(1.96+0.8416,2)*(p1*(1-p1)+p2*(1-p2))/Math.pow(p2-p1,2));
+  var days=Math.max(7,Math.ceil(2*n/d));
+  $("plan").innerHTML="To detect "+pct(p1)+" &rarr; "+pct(p2)+" (95% confidence, 80% power) you need <b>"+n.toLocaleString()+" visitors per arm</b>. At "+d.toLocaleString()+"/day split 50/50 that is <b>"+days+" days</b> (min. 7 to cover a full week).";
+  return n;
+}
+function read(){
+  var need=plan(), nA=+$("nA").value,cA=+$("cA").value,nB=+$("nB").value,cB=+$("cB").value;
+  var pA=cA/nA,pB=cB/nB, lift=(pB-pA)/pA;
+  var se=Math.sqrt(pA*(1-pA)/nA+pB*(1-pB)/nB), lo=(pB-pA-1.96*se)/pA, hi=(pB-pA+1.96*se)/pA;
+  var pp=(cA+cB)/(nA+nB), z=(pB-pA)/Math.sqrt(pp*(1-pp)*(1/nA+1/nB)), pval=2*(1-ncdf(Math.abs(z)));
+  var exp=(nA+nB)/2, chi=Math.pow(nA-exp,2)/exp+Math.pow(nB-exp,2)/exp, srmP=2*(1-ncdf(Math.sqrt(chi)));
+  $("tbl").innerHTML="<tr><th>Arm</th><th>Visitors</th><th>Signups</th><th>CVR</th></tr>"+
+    "<tr><td>Control</td><td>"+nA.toLocaleString()+"</td><td>"+cA.toLocaleString()+"</td><td>"+pct(pA,2)+"</td></tr>"+
+    "<tr><td>"+$("test").options[$("test").selectedIndex].text+"</td><td>"+nB.toLocaleString()+"</td><td>"+cB.toLocaleString()+"</td><td>"+pct(pB,2)+"</td></tr>"+
+    "<tr><td>Relative lift</td><td colspan=2>95% interval: "+pct(lo)+" to "+pct(hi)+"</td><td><b>"+(lift>=0?"+":"")+pct(lift)+"</b></td></tr>"+
+    "<tr><td>p-value (two-sided)</td><td colspan=2>SRM check p = "+srmP.toFixed(4)+"</td><td>"+pval.toFixed(4)+"</td></tr>";
+  var v,c;
+  if(srmP<0.001){v="Split is off ("+nA+" vs "+nB+"). Don't read this test: check randomization and tracking first.";c="v-warn";}
+  else if(Math.min(nA,nB)<need){v="Not enough data yet: "+Math.min(nA,nB).toLocaleString()+" of "+need.toLocaleString()+" visitors per arm. Keep running, don't decide on this.";c="v-wait";}
+  else if(lo>0){v="Ship it, if the guardrails held: CVR lift is above zero across the whole 95% interval.";c="v-ok";}
+  else if(hi<0){v="Variant loses. Keep control.";c="v-warn";}
+  else {v="No clear winner. Keep control (it's the simpler option) and log the result.";c="v-wait";}
+  $("verdict").innerHTML='<div class="verdict '+c+'">'+v+'</div>';
+}
+$("calc").onclick=read; ["base","mde","daily"].forEach(function(i){$(i).oninput=plan;});
+$("local").onclick=function(){
+  var log=[];try{log=JSON.parse(localStorage.getItem("iqly_events")||"[]");}catch(e){}
+  function count(v,e){var s={};log.forEach(function(x){if(x.v===v&&x.e===e)s[x.s]=1;});return Object.keys(s).length;}
+  var t=$("test").value;
+  $("nA").value=count("control","landing_view");$("cA").value=count("control","signup_complete");
+  $("nB").value=count(t,"landing_view");$("cB").value=count(t,"signup_complete");
+  if(!log.length){ alertBox(); return; } read();
+};
+function alertBox(){$("verdict").innerHTML='<div class="verdict v-wait">No events in this browser yet. Open the flow files from the same place as this page, click through, then load again.</div>';}
+read();
+</script>
+</body>
+</html>
