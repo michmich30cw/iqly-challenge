@@ -12,6 +12,7 @@
 
 Each write-up is 1 page, as PDF and DOCX.
 
+- At the email step, use a demo address like `reviewer@example.com`. Nothing is sent, and everything stays in your browser.
 - `part1/START-HERE.md` has a 2-minute tour of the flow.
 - Add `?debug=1` to any flow URL to see the funnel (step conversion, CVR, drop-off by question). Add `?fresh=1` to start over.
 - How I used AI and the calls I made: `part1/ai-usage-log.md`. Each write-up also ends with a short "How I used AI" part.

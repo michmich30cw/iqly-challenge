@@ -20,6 +20,8 @@ input:focus,select:focus{outline:none;border-color:var(--brand)}
 button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 14px;background:var(--brand);color:#fff;cursor:pointer}
 button.ghost{background:#fff;color:var(--brand);border:2px solid var(--line)}
 table{width:100%;border-collapse:collapse;font-size:14px}
+#inp input{max-width:130px;padding:8px 10px}
+#inp td:first-child{white-space:normal}
 th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line)}
 th:first-child,td:first-child{text-align:left}
 th{font-size:12px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.5px}
@@ -33,12 +35,12 @@ th{font-size:12px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.5p
 <body>
 <div class="wrap">
   <h1>IQly A/B test readout</h1>
-  <p class="sub">Enter visitors and signups per arm. This page checks the split, computes the CVR lift with a confidence interval, and applies the decision rule I set before the test. It's a helper, not a stats engine: test duration and guardrails are checked by a person (boxes below). No data leaves the page.</p>
+  <p class="sub">Enter visitors and signups for all 4 arms (control + 3 variants, 25% of traffic each). This page checks the split across all arms, computes the CVR lift with a confidence interval, and applies the decision rule I set before the test. It's a helper, not a stats engine: test duration and guardrails are checked by a person (boxes below). No data leaves the page.</p>
 
   <div class="card">
     <h2>1. Plan (fill before the test starts)</h2>
     <div class="grid">
-      <div><label for="base">Baseline CVR %</label><input id="base" type="number" step="0.1" value="15"></div>
+      <div><label for="base">Baseline CVR %</label><input id="base" type="number" step="0.1" value="19.7"></div>
       <div><label for="mde">Min. lift worth shipping (relative %)</label><input id="mde" type="number" step="1" value="10"></div>
       <div><label for="daily">Visitors per day (all arms)</label><input id="daily" type="number" value="2000"></div>
       <div><label for="k">Variants vs. one control</label><input id="k" type="number" min="1" step="1" value="3"></div>
@@ -48,30 +50,28 @@ th{font-size:12px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.5p
 
   <div class="card">
     <h2>2. Results</h2>
-    <div class="grid">
-      <div><label for="test">Test</label><select id="test">
-        <option value="v1-question-on-landing">Test 1 - question 1 on landing</option>
-        <option value="v2-partial-score-reveal">Test 2 - partial score reveal</option>
-        <option value="v3-12-questions">Test 3 - 12 questions</option></select></div>
-      <div><label for="nA">Control visitors</label><input id="nA" type="number" value="12410"></div>
-      <div><label for="cA">Control signups</label><input id="cA" type="number" value="1862"></div>
-      <div><label for="nB">Variant visitors</label><input id="nB" type="number" value="12380"></div>
-      <div><label for="cB">Variant signups</label><input id="cB" type="number" value="2105"></div>
-    </div>
-    <div class="row"><button id="calc">Read the test</button><button class="ghost" id="local">Load from this browser's event log</button><span class="muted" id="srcnote">Numbers above are an EXAMPLE, not measured data.</span></div>
+    <div class="scroll"><table id="inp">
+      <tr><th>Arm</th><th>Visitors</th><th>Signups</th></tr>
+      <tr><td>Control</td><td><input id="n0" type="number" value="8900"></td><td><input id="c0" type="number" value="1753"></td></tr>
+      <tr><td>Test 1 - question 1 on landing</td><td><input id="n1" type="number" value="8920"></td><td><input id="c1" type="number" value="1962"></td></tr>
+      <tr><td>Test 2 - partial score reveal</td><td><input id="n2" type="number" value="8870"></td><td><input id="c2" type="number" value="1801"></td></tr>
+      <tr><td>Test 3 - 12 questions</td><td><input id="n3" type="number" value="8880"></td><td><input id="c3" type="number" value="1705"></td></tr>
+    </table></div>
+    <div class="row"><button id="calc">Read the tests</button><button class="ghost" id="local">Load from this browser's event log</button><span class="muted" id="srcnote">Numbers above are an EXAMPLE, not measured data.</span></div>
     <div class="row muted"><label style="display:flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink-2)"><input type="checkbox" id="days" style="width:auto"> At least 7 full days have run (manual check)</label>
     <label style="display:flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink-2)"><input type="checkbox" id="guard" style="width:auto"> Guardrails held: no step metric dropped (manual check)</label></div>
+    <div id="srm"></div>
     <div class="scroll"><table style="margin-top:14px" id="tbl"></table></div>
     <div id="verdict"></div>
   </div>
 
   <div class="card">
     <h2>Decision rule (set before launch)</h2>
-    <p class="muted">1. Split check first: if the visitor split fails the SRM test (p &lt; 0.001), the data is broken. Fix and rerun, don't read it.<br>
+    <p class="muted">1. Split check first: if the visitors across all 4 arms don't fit the planned 25/25/25/25 (SRM chi-square test, p &lt; 0.001), the data is broken. Fix and rerun, don't read it.<br>
     2. No peeking: read once, when each arm has the planned sample and at least 7 full days have passed.<br>
     3. With 3 variants sharing one control, each comparison uses 98.3% confidence (0.05 / 3), so one of three doesn't "win" by luck.<br>
-    4. Ship only if the whole interval of the CVR lift is above zero, the observed lift is at least the planned minimum, and no guardrail dropped.<br>
-    5. A real but smaller lift than planned is a judgment call, not an automatic ship. Otherwise keep control and write down what we learned.<br>
+    4. Ship a variant only if the whole interval of its CVR lift is above zero, its observed lift is at least the planned minimum, and no guardrail dropped. In every other case, keep control and write down what we learned.<br>
+    5. Only experiment traffic counts. Ad entry-screen sessions (variant id "part3-ads") are a separate source and are never read as control.<br>
     Method: two-proportion z-test; the lift interval uses the log of the ratio (Katz), so it includes the uncertainty in the control rate too.</p>
   </div>
 </div>
@@ -91,45 +91,47 @@ function plan(){
   $("plan").innerHTML="To detect "+pct(p1)+" &rarr; "+pct(p2)+" ("+(100*(1-alpha())).toFixed(1)+"% confidence, 80% power) you need <b>"+n.toLocaleString()+" visitors per arm</b>. With "+(k+1)+" arms sharing "+d.toLocaleString()+" visits/day that is <b>"+days+" days</b> (min. 7, to cover a full week).";
   return n;
 }
+var ARMS=["control","v1-question-on-landing","v2-partial-score-reveal","v3-12-questions"];
+function chi3p(x){ // survival of chi-square with 3 degrees of freedom
+  return 2*(1-ncdf(Math.sqrt(x)))+Math.sqrt(2*x/Math.PI)*Math.exp(-x/2); }
 function read(){
-  var need=plan(), nA=+$("nA").value,cA=+$("cA").value,nB=+$("nB").value,cB=+$("cB").value, m=+$("mde").value/100;
-  function bad(msg){ $("tbl").innerHTML=""; $("verdict").innerHTML='<div class="verdict v-warn">'+msg+'</div>'; }
-  var ints=[nA,cA,nB,cB].every(function(x){return Number.isInteger(x)&&x>=0;});
-  if(!ints) return bad("Visitors and signups must be whole numbers, 0 or more.");
-  if(cA>nA||cB>nB) return bad("An arm has more signups than visitors. Check the numbers.");
-  if(nA===0||nB===0) return bad("An arm has no visitors yet. Nothing to read.");
+  var need=plan(), m=+$("mde").value/100, z=zq(alpha()), conf=(100*(1-alpha())).toFixed(1)+"%";
+  var n=[],c=[]; for(var i=0;i<4;i++){ n.push(+$("n"+i).value); c.push(+$("c"+i).value); }
+  function bad(msg){ $("tbl").innerHTML=""; $("srm").innerHTML=""; $("verdict").innerHTML='<div class="verdict v-warn">'+msg+'</div>'; }
+  if(!n.concat(c).every(function(x){return Number.isInteger(x)&&x>=0;})) return bad("Visitors and signups must be whole numbers, 0 or more.");
+  for(var i=0;i<4;i++){ if(c[i]>n[i]) return bad("An arm has more signups than visitors. Check the numbers."); if(n[i]===0) return bad("An arm has no visitors yet. Nothing to read."); }
   if(need===null) return bad("Fix the plan inputs first.");
-  var pA=cA/nA,pB=cB/nB, z=zq(alpha()), conf=(100*(1-alpha())).toFixed(1)+"%";
-  var exp=(nA+nB)/2, chi=Math.pow(nA-exp,2)/exp+Math.pow(nB-exp,2)/exp, srmP=2*(1-ncdf(Math.sqrt(chi)));
-  var pp=(cA+cB)/(nA+nB), pval = (pp===0||pp===1)?1:2*(1-ncdf(Math.abs((pB-pA)/Math.sqrt(pp*(1-pp)*(1/nA+1/nB)))));
-  var liftTxt="n/a", ciTxt="needs at least 1 signup in each arm", lo=null, hi=null, lift=null;
-  if(cA>0&&cB>0){ lift=pB/pA-1; var se=Math.sqrt(1/cB-1/nB+1/cA-1/nA), l=Math.log(pB/pA);
-    lo=Math.exp(l-z*se)-1; hi=Math.exp(l+z*se)-1; liftTxt=(lift>=0?"+":"")+pct(lift); ciTxt=conf+" interval: "+pct(lo)+" to "+pct(hi); }
-  $("tbl").innerHTML="<tr><th>Arm</th><th>Visitors</th><th>Signups</th><th>CVR</th></tr>"+
-    "<tr><td>Control</td><td>"+nA.toLocaleString()+"</td><td>"+cA.toLocaleString()+"</td><td>"+pct(pA,2)+"</td></tr>"+
-    "<tr><td>"+$("test").options[$("test").selectedIndex].text+"</td><td>"+nB.toLocaleString()+"</td><td>"+cB.toLocaleString()+"</td><td>"+pct(pB,2)+"</td></tr>"+
-    "<tr><td>Relative lift</td><td colspan=2>"+ciTxt+"</td><td><b>"+liftTxt+"</b></td></tr>"+
-    "<tr><td>p-value (two-sided)</td><td colspan=2>Split (SRM) check p = "+srmP.toFixed(4)+"</td><td>"+(pval<0.0001?"&lt;0.0001":pval.toFixed(4))+"</td></tr>";
-  var v,c;
-  if(srmP<0.001){v="Split is off ("+nA+" vs "+nB+"). Don't read this test: check randomization and tracking first.";c="v-warn";}
-  else if(Math.min(nA,nB)<need){v="Not enough data yet: "+Math.min(nA,nB).toLocaleString()+" of "+need.toLocaleString()+" visitors per arm. Keep running, don't decide on this.";c="v-wait";}
-  else if(lo===null){v="Can't compute a lift with zero signups in an arm. Keep running.";c="v-wait";}
-  else if(hi<0){v="Variant loses. Keep control.";c="v-warn";}
-  else if(lo<=0){v="No clear winner. Keep control (it's the simpler option) and log the result.";c="v-wait";}
-  else if(!$("days").checked||!$("guard").checked){v="The lift looks real, but the manual checks aren't ticked yet (7+ days, guardrails held). Don't ship until both are confirmed.";c="v-wait";}
-  else if(lift<m){v="Real lift, but smaller than the "+pct(m,0)+" you planned for. Judgment call: ship only if it costs nothing to keep.";c="v-wait";}
-  else {v="Ship it: the whole interval is above zero, the lift beats the planned minimum, and the manual checks are confirmed.";c="v-ok";}
-  $("verdict").innerHTML='<div class="verdict '+c+'">'+v+'</div>';
+  var tot=n.reduce(function(a,b){return a+b;},0), e=tot/4, chi=n.reduce(function(a,x){return a+Math.pow(x-e,2)/e;},0), srmP=chi3p(chi);
+  $("srm").innerHTML='<p class="muted" style="margin-top:10px">Split check, all 4 arms (planned 25% each): '+n.map(function(x){return (100*x/tot).toFixed(1)+"%";}).join(" / ")+', chi-square p = '+srmP.toFixed(4)+'</p>';
+  if(srmP<0.001){ $("tbl").innerHTML=""; $("verdict").innerHTML='<div class="verdict v-warn">The split across the 4 arms is off. Don\'t read any test: check randomization and tracking first.</div>'; return; }
+  var pA=c[0]/n[0], rows="<tr><th>Arm</th><th>Visitors</th><th>Signups</th><th>CVR</th><th>Lift ("+conf+" interval)</th><th>p</th></tr><tr><td>Control</td><td>"+n[0].toLocaleString()+"</td><td>"+c[0].toLocaleString()+"</td><td>"+pct(pA,2)+"</td><td></td><td></td></tr>", out=[];
+  var names=["","Test 1","Test 2","Test 3"];
+  for(var i=1;i<4;i++){
+    var pB=c[i]/n[i], pp=(c[0]+c[i])/(n[0]+n[i]);
+    var pval=(pp===0||pp===1)?1:2*(1-ncdf(Math.abs((pB-pA)/Math.sqrt(pp*(1-pp)*(1/n[0]+1/n[i])))));
+    var lo=null,hi=null,lift=null,txt="n/a (needs signups in both arms)";
+    if(c[0]>0&&c[i]>0){ lift=pB/pA-1; var se=Math.sqrt(1/c[i]-1/n[i]+1/c[0]-1/n[0]), l=Math.log(pB/pA); lo=Math.exp(l-z*se)-1; hi=Math.exp(l+z*se)-1; txt="<b>"+(lift>=0?"+":"")+pct(lift)+"</b> ("+pct(lo)+" to "+pct(hi)+")"; }
+    rows+="<tr><td>"+names[i]+"</td><td>"+n[i].toLocaleString()+"</td><td>"+c[i].toLocaleString()+"</td><td>"+pct(pB,2)+"</td><td>"+txt+"</td><td>"+(pval<0.0001?"&lt;0.0001":pval.toFixed(4))+"</td></tr>";
+    var v,cl;
+    if(Math.min(n[0],n[i])<need){v="not enough data yet ("+Math.min(n[0],n[i]).toLocaleString()+" of "+need.toLocaleString()+" per arm). Keep running.";cl="v-wait";}
+    else if(lo===null){v="can't compute a lift with zero signups. Keep running.";cl="v-wait";}
+    else if(lo>0&&lift>=m&&$("days").checked&&$("guard").checked){v="ship it. The whole interval is above zero, the lift beats the "+pct(m,0)+" minimum, and the manual checks are confirmed.";cl="v-ok";}
+    else if(lo>0&&lift>=m){v="looks like a winner, but tick the manual checks (7+ days, guardrails) before shipping.";cl="v-wait";}
+    else if(hi<0){v="loses. Keep control.";cl="v-warn";}
+    else {v="keep control. No lift above zero that also beats the "+pct(m,0)+" minimum. Log the result.";cl="v-wait";}
+    out.push('<div class="verdict '+cl+'"><b>'+names[i]+':</b> '+v+'</div>');
+  }
+  $("tbl").innerHTML=rows; $("verdict").innerHTML=out.join("");
 }
 $("calc").onclick=read; ["base","mde","daily","k"].forEach(function(i){$(i).oninput=plan;}); ["days","guard"].forEach(function(i){$(i).onchange=read;});
-["nA","cA","nB","cB"].forEach(function(i){$(i).addEventListener("input",function(){ $("srcnote").textContent="Your numbers."; });});
+[0,1,2,3].forEach(function(i){ ["n","c"].forEach(function(p){ $(p+i).addEventListener("input",function(){ $("srcnote").textContent="Your numbers."; }); }); });
 $("local").onclick=function(){
+  // Only the 4 experiment arms are read. Other sources in the same log (e.g. "part3-ads" ad entry screens) are ignored.
   var log=[];try{log=JSON.parse(localStorage.getItem("iqly_events")||"[]");}catch(e){}
   function count(v,e){var s={};log.forEach(function(x){if(x.v===v&&x.e===e)s[x.s]=1;});return Object.keys(s).length;}
-  var t=$("test").value;
-  $("nA").value=count("control","landing_view");$("cA").value=count("control","signup_complete");
-  $("nB").value=count(t,"landing_view");$("cB").value=count(t,"signup_complete");
-  if(!log.length){ alertBox(); return; } $("srcnote").textContent="Loaded from this browser's event log (unique visitors per arm)."; read();
+  if(!log.some(function(x){return ARMS.indexOf(x.v)>-1;})){ alertBox(); return; }
+  ARMS.forEach(function(v,i){ $("n"+i).value=count(v,"landing_view"); $("c"+i).value=count(v,"signup_complete"); });
+  $("srcnote").textContent="Loaded from this browser's event log (unique sessions per arm; ad entry-screen traffic excluded)."; read();
 };
 function alertBox(){$("verdict").innerHTML='<div class="verdict v-wait">No events in this browser yet. Open the flow files from the same place as this page, click through, then load again.</div>';}
 read();

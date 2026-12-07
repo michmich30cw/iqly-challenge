@@ -500,7 +500,7 @@ body.theme-ink{background:#141626}
    A Part 2 variant is this file with ONE value changed below.
    ===================================================================== */
 var CONFIG = {
-  variant: "control",
+  variant: "part3-ads",   // PART 3: ad entry screens. Own id so this traffic is never counted as A/B control. Split by the h key on each event.
   // Where the email gate sits: "end" = after the last question, before the score.
   // A number N = after question N (e.g. 3), framed as "save your progress".
   gateAfter: "end",
@@ -571,7 +571,7 @@ function big(svg){ return '<div style="width:96px;height:96px">'+svg+'</div>'; }
    - difficulty climbs in a saw-tooth (1 -> 5) with an easy "breather" after
      hard ones; types rotate so no two in a row are the same kind
    - right answers spread evenly: 5 x A, 5 x B, 5 x C, 5 x D
-   lvl = my difficulty estimate (1 easy - 5 hard), to recalibrate with real data
+   lvl = my subjective difficulty estimate (1 easy - 5 hard), not calibrated; real data would replace it
    ===================================================================== */
 var C=function(t,n,solid){ return {t:t,n:n||1,solid:!!solid}; }, Ln=function(){ return {lines:[].slice.call(arguments)}; };
 var QUESTIONS = [
@@ -634,7 +634,8 @@ var CAT_LABEL = { patterns:"Patterns", numbers:"Numbers", logic:"Logic", spatial
    Stored in localStorage; in production this would go to GA4 / a data layer.
    ===================================================================== */
 var params = new URLSearchParams(location.search);
-// One session id per visitor, kept across reloads (30 min inactivity window, like GA4). ?fresh=1 starts a new one.
+// A 30-minute session id (like a GA4 session, not a persistent visitor id): it survives a reload and ends after
+// 30 min with no interaction. ?fresh=1 starts a new one. A real launch would add a persistent visitor id for assignment.
 var SESS_KEY = "iqly_session_"+CONFIG.variant, SESS = null;
 try{ SESS = JSON.parse(localStorage.getItem(SESS_KEY)); }catch(e){}
 if(params.get("fresh") || !SESS || !SESS.id || Date.now()-SESS.t > 30*60*1000) SESS = { id:Math.random().toString(36).slice(2,10), once:{} };
@@ -642,6 +643,8 @@ SESS.once = SESS.once || {};
 function saveSess(){ SESS.t = Date.now(); try{ localStorage.setItem(SESS_KEY, JSON.stringify(SESS)); }catch(e){} }
 saveSess();
 var SESSION = SESS.id;
+// Any tap, click or key press keeps the session alive (throttled to one write per 10s).
+["pointerdown","keydown"].forEach(function(t){ document.addEventListener(t, function(){ if(Date.now()-SESS.t > 10000) saveSess(); }, true); });
 // Log an event at most once per session (landing exposure, account creation), so reloads can't double count.
 function trackOnce(name, data){ if(SESS.once[name]) return; SESS.once[name]=1; saveSess(); track(name, data); }
 function track(name, data){
@@ -873,7 +876,7 @@ $("signupForm").addEventListener("submit", function(e){
 /* ===================================================================== RESULTS */
 function showResults(){
   var sc = score();
-  $("acctNote").textContent = "✓ Free account created for "+state.email+". Prototype: no email is sent, your report is saved in this browser.";
+  $("acctNote").textContent = "✓ Your report is saved on this device. Demo account created.";
   $("rIq").textContent = sc.iq;
   $("rBand").textContent = band(sc.iq);
   $("rPct").innerHTML = sc.pct>=50 ? "Estimated: higher than <b>"+sc.pct+"%</b> of people" : "Estimated: <b>"+sc.pct+"th</b> percentile";
@@ -946,7 +949,10 @@ function renderLandingQ(){
 }
 
 /* ===================================================================== BOOT */
-if(params.get("fresh")){ state=fresh(); save(); } // reset before restoring, so a reset never logs a results view
+if(params.get("fresh")){ state=fresh(); save(); // reset before restoring, so a reset never logs a results view
+  // drop ?fresh=1 from the address bar, so a reload resumes instead of restarting (and keeps the same session)
+  try{ params.delete("fresh"); var qs=params.toString(); history.replaceState(null, "", location.pathname+(qs?"?"+qs:"")+location.hash); }catch(e){}
+}
 initLanding();
 if(state.step==="quiz" && state.startedAt && !state.finishedAt){ show("quiz"); renderQ(); track("quiz_resume",{q:state.q+1}); }
 else if(state.step==="results" && state.gatePassed){ showResults(); }
