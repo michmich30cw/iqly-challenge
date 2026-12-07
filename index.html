@@ -11,25 +11,33 @@ h1{font-size:30px;letter-spacing:-.8px;margin:18px 0 6px}p.s{color:#4a4f68;margi
 .part h2{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:#1f2bd6;margin:0 0 4px}.part h3{font-size:19px;margin:0 0 10px}
 .links{display:grid;gap:8px}
 .links a{display:flex;justify-content:space-between;align-items:center;gap:10px;text-decoration:none;color:#141626;border:1px solid #e4e6f0;border-radius:12px;padding:12px 14px;font-weight:600}
-.links a:hover{border-color:#1f2bd6;background:#eef0ff}.links a span{color:#8a8fa8;font-weight:500;font-size:13.5px}
-.main{background:#1f2bd6;color:#fff!important;border-color:#1f2bd6!important}.main span{color:#dfe3ff!important}
+.links a:hover,.links a:focus-visible{border-color:#1f2bd6;background:#eef0ff;outline:none}.links a span{color:#8a8fa8;font-weight:500;font-size:13.5px;text-align:right}
+.main{background:#1f2bd6;color:#fff!important;border-color:#1f2bd6!important}.main span{color:#dfe3ff!important}.main:hover{background:#1a24b8!important}
+.docs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.docs a{font-size:13.5px;color:#1f2bd6;font-weight:600;text-decoration:none;border:1px solid #d9dcf5;border-radius:999px;padding:6px 12px}.docs a:hover{background:#eef0ff}
 .note{font-size:13px;color:#8a8fa8;text-align:center;margin-top:20px}
+@media (max-width:520px){.links a{flex-direction:column;align-items:flex-start}.links a span{text-align:left}}
 </style></head><body><div class="wrap">
 <div class="logo"><i>IQ</i><span>IQ<b>ly</b></span></div>
-<h1>AI Builder Challenge - live links</h1>
-<p class="s">Everything runs in the browser with no backend. Works on phone and desktop. Add <b>?debug=1</b> to any flow link to see the live funnel.</p>
-<div class="part"><h2>Part 1</h2><h3>The quiz flow</h3><div class="links">
-<a class="main" href="part1/index.html?fresh=1">Open the IQly flow &rarr; <span>landing, 20 questions, email gate, results</span></a>
-<a href="part1/index.html?fresh=1&debug=1">Same flow with the reviewer funnel view <span>?debug=1</span></a>
-</div></div>
-<div class="part"><h2>Part 2</h2><h3>Three A/B test variants (one change each)</h3><div class="links">
-<a href="part2/variant-1-question-on-landing.html?fresh=1">Variant 1 - question on landing <span>landing step</span></a>
-<a href="part2/variant-2-partial-score-reveal.html?fresh=1">Variant 2 - partial score reveal <span>gate step</span></a>
-<a href="part2/variant-3-12-questions.html?fresh=1">Variant 3 - 12 questions <span>quiz length</span></a>
+<h1>AI Builder Challenge</h1>
+<p class="s">Every page runs in the browser, offline, with no backend, no build step and no API calls. Works on phone and desktop. Add <b>?debug=1</b> to any flow link to see the live funnel. Live copy: <a href="https://michmich30cw.github.io/iqly-challenge/">michmich30cw.github.io/iqly-challenge</a></p>
+
+<div class="part"><h2>Part 1</h2><h3>The quiz flow (control)</h3><div class="links">
+<a class="main" href="part1/iqly-flow/index.html?fresh=1">Open the IQly flow &rarr; <span>landing, 20 questions, email gate, results</span></a>
+<a href="part1/iqly-flow/index.html?fresh=1&amp;debug=1">Same flow with the reviewer funnel view <span>?debug=1</span></a>
+</div><div class="docs"><a href="part1/IQly-Part1-writeup.pdf">Write-up (PDF)</a><a href="part1/IQly-Part1-writeup.docx">Write-up (DOCX)</a><a href="part1/ai-usage-log.md">AI usage log</a><a href="part1/START-HERE.md">2-minute tour</a></div></div>
+
+<div class="part"><h2>Part 2</h2><h3>Three A/B test variants, one change each</h3><div class="links">
+<a href="part2/variant-1-question-on-landing.html?fresh=1">Test 1 - question 1 on the landing <span>landing step</span></a>
+<a href="part2/variant-2-partial-score-reveal.html?fresh=1">Test 2 - partial score reveal <span>gate step</span></a>
+<a href="part2/variant-3-12-questions.html?fresh=1">Test 3 - 12 questions instead of 20 <span>quiz length</span></a>
 <a href="part2/ab-test-readout.html">How I'd read the results <span>test readout</span></a>
-</div></div>
+</div><div class="docs"><a href="part2/IQly-Part2-writeup.pdf">Write-up (PDF)</a><a href="part2/IQly-Part2-writeup.docx">Write-up (DOCX)</a></div></div>
+
 <div class="part"><h2>Part 3</h2><h3>Three ads and the entry screen each one lands on</h3><div class="links">
-<a href="part3/index.html">See the ads next to their entry screens &rarr; <span>320x50, 250x250, 1080x1920</span></a>
-</div></div>
-<p class="note">Built with Claude. No data leaves your browser.</p>
+<a href="part3/links.html">See each ad and open its entry screen &rarr; <span>320x50, 250x250, 1080x1920</span></a>
+<a href="part3/creatives/iqly-ad-320x50.png">320x50 banner <span>PNG</span></a>
+<a href="part3/creatives/iqly-ad-250x250.png">250x250 square <span>PNG</span></a>
+<a href="part3/creatives/iqly-ad-1080x1920.png">1080x1920 vertical <span>PNG (6s MP4 in creatives/)</span></a>
+</div><div class="docs"><a href="part3/IQly-Part3-writeup.pdf">Write-up (PDF)</a><a href="part3/IQly-Part3-writeup.docx">Write-up (DOCX)</a></div></div>
+<p class="note">Built with Claude as builder and researcher. No data leaves your browser.</p>
 </div></body></html>

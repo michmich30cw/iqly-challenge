@@ -156,7 +156,13 @@ form.signup{display:grid;gap:10px}
 .tz{display:flex;align-items:center;gap:10px}
 .tz .ic{width:18px;height:18px;flex:none}
 .legal{font-size:12px;color:var(--ink-3);margin-top:12px;text-align:center}
-.legal a{color:inherit}
+.legal a,footer a{color:inherit}
+.legal-modal{position:fixed;inset:0;background:rgba(20,22,38,.55);display:flex;align-items:center;justify-content:center;padding:18px;z-index:50}
+.legal-modal[hidden]{display:none}
+.legal-card{background:#fff;color:var(--ink);border-radius:16px;max-width:460px;width:100%;padding:20px 20px 16px;font-size:14px;line-height:1.5;max-height:85vh;overflow:auto}
+.legal-card h3{margin:0 0 10px;font-size:17px}
+.legal-card p{margin:0 0 10px;color:var(--ink-2)}
+.legal-card .btn{margin-top:6px;width:100%}
 .why{margin-top:14px;font-size:13.5px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 .why summary{cursor:pointer;font-weight:600;color:var(--ink)}
 .why p{margin-top:6px}
@@ -340,12 +346,12 @@ body.theme-ink{background:#141626}
           <div class="chips">
             <div class="chip"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><b>20</b><span>questions</span></div>
             <div class="chip"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><b>5 min</b><span>to finish</span></div>
-            <div class="chip"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg><b>Instant</b><span>score</span></div>
+            <div class="chip"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg><b>Full</b><span>report</span></div>
           </div>
           <div class="lq" id="landingQ" aria-label="Question 1" hidden></div>
           <div id="heroCta">
             <button class="btn cta" data-action="start">Start the test &rarr;</button>
-            <div class="cta-note"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 100% free</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> No credit card</span></div>
+            <div class="cta-note"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Free to take. Free account to see your full report.</span></div>
           </div>
         </div>
         <div class="sample" aria-hidden="true">
@@ -411,7 +417,7 @@ body.theme-ink{background:#141626}
       <div class="gate">
         <span class="done-badge" id="gateBadge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Test complete</span>
         <h2 id="gateTitle">Your IQ score is ready</h2>
-        <p class="sub" id="gateSub">Enter your email to unlock it.</p>
+        <p class="sub" id="gateSub">Create your free account to unlock your full report.</p>
 
         <div class="locked" id="lockedCard">
           <div class="lock-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
@@ -436,7 +442,7 @@ body.theme-ink{background:#141626}
         <div class="trust">
           <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Free</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> No password</span><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> No spam</span>
         </div>
-        <p class="legal">By continuing you agree to IQly's <a href="#" onclick="return false">Terms</a> and <a href="#" onclick="return false">Privacy Policy</a>.</p>
+        <p class="legal">By continuing you agree to IQly's <a href="#legal" data-legal>Terms</a> and <a href="#legal" data-legal>Privacy Policy</a>.</p>
       </div>
     </section>
 
@@ -474,9 +480,19 @@ body.theme-ink{background:#141626}
       </div>
     </section>
   </main>
-  <footer>© IQly · Terms · Privacy · Contact</footer>
+  <footer>© IQly · <a href="#legal" data-legal>Terms</a> · <a href="#legal" data-legal>Privacy</a> · Prototype</footer>
 </div>
 <div class="toast" id="toast"></div>
+<div class="legal-modal" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalTitle" hidden>
+  <div class="legal-card">
+    <h3 id="legalTitle">Terms and privacy (prototype)</h3>
+    <p><b>What this is.</b> IQly is a working prototype made for a job assignment. The test is free and is for self-assessment and fun. It is not a clinical or diagnostic test, and the score is an illustrative estimate.</p>
+    <p><b>Your data.</b> Nothing leaves your browser. There is no server. Your answers, score and email are saved only in this browser's local storage, so your report survives a reload. No email is sent, and nothing is shared or sold.</p>
+    <p><b>Delete it.</b> Clear this site's data in your browser, or open the page with <code>?fresh=1</code> to start over.</p>
+    <p>A real launch would replace this with full legal pages and a real account system.</p>
+    <button class="btn secondary" id="legalClose" type="button">Close</button>
+  </div>
+</div>
 
 <script>
 /* =====================================================================
@@ -494,7 +510,7 @@ var CONFIG = {
   autoAdvanceDelayMs: 280,
   progressCurve: 1.3,         // 1 = linear bar, >1 = moves faster early, slower near the end
   showEncouragement: true,    // small messages at milestones
-  calcDurationMs: 3000,       // length of the "scoring" step
+  calcDurationMs: 1500,       // length of the "scoring" step
   gateTeaser: true,           // show real (non-score) facts on the gate: time, strongest area
   stickyMobileCta: true,
   // Landing copy, picked by the ?h= URL param so each ad / keyword lands on a matching headline.
@@ -618,9 +634,18 @@ var CAT_LABEL = { patterns:"Patterns", numbers:"Numbers", logic:"Logic", spatial
    Stored in localStorage; in production this would go to GA4 / a data layer.
    ===================================================================== */
 var params = new URLSearchParams(location.search);
-var SESSION = Math.random().toString(36).slice(2,10);
+// One session id per visitor, kept across reloads (30 min inactivity window, like GA4). ?fresh=1 starts a new one.
+var SESS_KEY = "iqly_session_"+CONFIG.variant, SESS = null;
+try{ SESS = JSON.parse(localStorage.getItem(SESS_KEY)); }catch(e){}
+if(params.get("fresh") || !SESS || !SESS.id || Date.now()-SESS.t > 30*60*1000) SESS = { id:Math.random().toString(36).slice(2,10), once:{} };
+SESS.once = SESS.once || {};
+function saveSess(){ SESS.t = Date.now(); try{ localStorage.setItem(SESS_KEY, JSON.stringify(SESS)); }catch(e){} }
+saveSess();
+var SESSION = SESS.id;
+// Log an event at most once per session (landing exposure, account creation), so reloads can't double count.
+function trackOnce(name, data){ if(SESS.once[name]) return; SESS.once[name]=1; saveSess(); track(name, data); }
 function track(name, data){
-  var ev = { e:name, t:Date.now(), v:CONFIG.variant, s:SESSION, src: params.get("utm_source")||params.get("h")||"direct", h: LKEY, ad: params.get("utm_content")||null };
+  var ev = { e:name, t:Date.now(), v:CONFIG.variant, s:SESSION, src: params.get("utm_source")||params.get("h")||"direct", h: LKEY, ad: AD };
   if(data) for(var k in data) ev[k]=data[k];
   try{ var log = JSON.parse(localStorage.getItem("iqly_events")||"[]"); log.push(ev); localStorage.setItem("iqly_events", JSON.stringify(log.slice(-2000))); }catch(e){}
   window.dataLayer = window.dataLayer || []; window.dataLayer.push(ev);
@@ -628,21 +653,23 @@ function track(name, data){
 }
 
 /* ===================================================================== STATE */
-var LKEY = params.get("h") || (/(^|\s)free(\s|$)/i.test(params.get("utm_term")||"") ? "free" : (params.get("utm_term") ? "iqtest" : "default"));
+// PART 3: which ad brought this visitor. Saved with the session, so a reload without the URL params
+// keeps the same entry screen, theme, question order and attribution (h + utm_content on every event).
+var SAVED = params.get("fresh") ? null : (function(){ try{ return JSON.parse(localStorage.getItem("iqly_state_"+CONFIG.variant)); }catch(e){ return null; } })();
+var LKEY = params.get("h") || (SAVED && SAVED.lkey) || (/(^|\s)free(\s|$)/i.test(params.get("utm_term")||"") ? "free" : (params.get("utm_term") ? "iqtest" : "default"));
 if(!CONFIG.landing[LKEY]) LKEY = "default";
-// PART 3: if the visitor came from a puzzle ad, that puzzle is question 1. The order is kept in the saved state so a resume stays aligned.
-var SAVED = (function(){ try{ return JSON.parse(localStorage.getItem("iqly_state_"+CONFIG.variant)); }catch(e){ return null; } })();
+var AD = params.get("utm_content") || (!params.get("h") && SAVED && SAVED.ad) || null;
+// if the visitor came from a puzzle ad, that puzzle is question 1
 var LEAD = CONFIG.landing[LKEY].lead;
-if(LEAD===undefined && !params.get("h") && SAVED && SAVED.lead!==undefined) LEAD = SAVED.lead;
 var QS = QUESTIONS.slice(0, CONFIG.questionCount);
 if(LEAD!==undefined && LEAD!==null && LEAD>0 && LEAD<QS.length) QS = [QS[LEAD]].concat(QS.slice(0,LEAD), QS.slice(LEAD+1));
 var N = QS.length;
 var state = load() || fresh();
-if(state.lead!==LEAD && (LEAD!==undefined || state.lead!==undefined)) state = fresh();
+if(state.lkey!==LKEY) state = fresh();   // a different ad (or none) starts a clean session
 // PART 3: the ad's theme stays on for the whole funnel (and on resume)
-var THEME = CONFIG.landing[LKEY].theme || (!params.get("h") && state.theme) || null;
+var THEME = CONFIG.landing[LKEY].theme || null;
 if(THEME){ document.body.classList.add("theme-"+THEME); var tc=document.querySelector('meta[name="theme-color"]'); if(tc) tc.content = THEME==="ink" ? "#141626" : "#FFC93C"; }
-function fresh(){ return { lead:LEAD, theme:(CONFIG.landing[LKEY].theme||null), step:"landing", q:0, answers:Array(N).fill(null), startedAt:null, finishedAt:null, email:null, gatePassed:false }; }
+function fresh(){ return { lkey:LKEY, ad:AD, step:"landing", q:0, answers:Array(N).fill(null), startedAt:null, finishedAt:null, email:null, gatePassed:false }; }
 function save(){ try{ localStorage.setItem("iqly_state_"+CONFIG.variant, JSON.stringify(state)); }catch(e){} }
 function load(){ try{ var s=JSON.parse(localStorage.getItem("iqly_state_"+CONFIG.variant)); if(s && s.answers && s.answers.length===N) return s; }catch(e){} return null; }
 
@@ -665,9 +692,12 @@ function initLanding(){
   if(CONFIG.stickyMobileCta && "IntersectionObserver" in window){
     new IntersectionObserver(function(en){ $("stickyCta").classList.toggle("show", !en[0].isIntersecting && state.step==="landing"); }).observe(copy.lead!==undefined ? $("landingQ") : $("heroCta"));
   }
-  track("landing_view", { headline:key });
+  LANDING_KEY = key;
 }
+var LANDING_KEY = "default";
+var startLock = false;
 function startQuiz(keepAccount){
+  if(startLock) return; startLock = true; setTimeout(function(){ startLock = false; }, 800);
   var email = keepAccount===true ? state.email : null;
   state = fresh(); state.startedAt = Date.now();
   if(email){ state.email = email; state.gatePassed = true; }
@@ -689,7 +719,7 @@ function renderQ(){
   if(q.visual) html += '<div class="qvisual">'+q.visual+'</div>';
   html += '<div class="opts'+(q.isVisual?" grid":(q.options.every(function(o){return o.length<=8;})?" grid":""))+'">';
   q.options.forEach(function(o,k){
-    html += '<button class="opt'+(q.isVisual?" visual":"")+(state.answers[i]===k?" selected":"")+'" data-k="'+k+'" aria-label="Option '+keys[k]+'"><span class="k">'+keys[k]+'</span>'+o+'</button>';
+    html += '<button class="opt'+(q.isVisual?" visual":"")+(state.answers[i]===k?" selected":"")+'" data-k="'+k+'"'+(q.isVisual?' aria-label="Option '+keys[k]+'"':'')+'><span class="k">'+keys[k]+'</span>'+o+'</button>';
   });
   html += '</div>';
   $("qCard").innerHTML = html;
@@ -706,6 +736,7 @@ function encouragement(i){
 }
 function choose(k){
   if(locked) return; locked = true;
+  $("backBtn").disabled = true; // no Back while the auto-advance is pending
   state.answers[state.q] = k; save();
   $("qCard").querySelectorAll(".opt").forEach(function(b){ b.classList.toggle("selected", +b.dataset.k===k); });
   track("q_answered", { q:state.q+1, skipped:k===-1 });
@@ -718,7 +749,7 @@ function next(){
   else finishQuiz();
 }
 $("skipBtn").onclick = function(){ choose(-1); };
-$("backBtn").onclick = function(){ if(state.q>0){ state.q--; save(); renderQ(); track("q_back",{q:state.q+1}); } };
+$("backBtn").onclick = function(){ if(!locked && state.q>0){ state.q--; save(); renderQ(); track("q_back",{q:state.q+1}); } };
 document.addEventListener("keydown", function(e){
   if(state.step!=="quiz") return;
   var map = {"1":0,"2":1,"3":2,"4":3,"a":0,"b":1,"c":2,"d":3};
@@ -833,19 +864,20 @@ $("signupForm").addEventListener("submit", function(e){
     track("email_typo_shown"); return;
   }
   // No backend: a real launch would POST to the account API here.
+  var already = state.gatePassed;
   state.email = v; state.gatePassed = true; save();
-  track("signup_complete", { position: state.finishedAt ? "end" : "after_q"+state.q });
+  if(!already) trackOnce("signup_complete", { position: state.finishedAt ? "end" : "after_q"+state.q });
   if(state.finishedAt) showResults(); else { show("quiz"); renderQ(); toast("Saved. Let's keep going!"); }
 });
 
 /* ===================================================================== RESULTS */
 function showResults(){
   var sc = score();
-  $("acctNote").textContent = "✓ Account created. A copy of your results is on its way to "+state.email;
+  $("acctNote").textContent = "✓ Free account created for "+state.email+". Prototype: no email is sent, your report is saved in this browser.";
   $("rIq").textContent = sc.iq;
   $("rBand").textContent = band(sc.iq);
-  $("rPct").innerHTML = sc.pct>=50 ? "You scored higher than <b>"+sc.pct+"%</b> of people" : "You're in the <b>"+sc.pct+"th</b> percentile";
-  $("rRange").textContent = "Likely range: "+(sc.iq-7)+" to "+(sc.iq+7)+" (a 20-question test has a margin of error)";
+  $("rPct").innerHTML = sc.pct>=50 ? "Estimated: higher than <b>"+sc.pct+"%</b> of people" : "Estimated: <b>"+sc.pct+"th</b> percentile";
+  $("rRange").textContent = "Illustrative estimate. This prototype test isn't normed on real test takers yet, so treat the score and percentile as a rough guide.";
   $("rCurve").innerHTML = bellSvg(sc.iq);
   var bars="";
   Object.keys(CAT_LABEL).forEach(function(c){ var b=sc.byCat[c]; if(!b) return;
@@ -854,7 +886,7 @@ function showResults(){
   $("rStats").innerHTML = '<div><b>'+sc.correct+'/'+N+'</b><span>correct</span></div><div><b>'+fmtTime(state.finishedAt-state.startedAt)+'</b><span>time</span></div><div><b>'+sc.pct+'%</b><span>percentile</span></div>';
   var hard = QS.map(function(q,i){ return {q:q,i:i}; }).filter(function(x){ return x.q.lvl>=4; });
   var hardOk = hard.filter(function(x){ return state.answers[x.i]===x.q.answer; }).length;
-  $("rInsight").textContent = "Your strongest area is "+strongest(sc.byCat)+". You solved "+hardOk+" of the "+hard.length+" hardest questions"+(hardOk>=hard.length-1 ? ", which is where high scorers separate from the rest." : ".")+" The average score is 100, and about 68% of people score between 85 and 115.";
+  $("rInsight").textContent = "Your strongest area is "+strongest(sc.byCat)+". You solved "+hardOk+" of the "+hard.length+" hardest questions"+"."+" The average score is 100, and about 68% of people score between 85 and 115.";
   show("results");
   setTimeout(function(){ document.querySelectorAll(".bar > div").forEach(function(d){ d.style.width=d.dataset.w+"%"; }); }, 80);
   track("results_view", { iq:sc.iq });
@@ -902,6 +934,7 @@ function renderLandingQ(){
   el.innerHTML = h; el.hidden = false; document.body.classList.add("adq");
   $("heroCta").style.display = "none";
   el.querySelectorAll(".opt").forEach(function(b){ b.onclick = function(){
+    if(el.dataset.locked) return; el.dataset.locked = "1";   // ignore double taps
     var k=+b.dataset.k; b.classList.add("selected");
     setTimeout(function(){
       state = fresh(); state.startedAt = Date.now();
@@ -913,13 +946,18 @@ function renderLandingQ(){
 }
 
 /* ===================================================================== BOOT */
+if(params.get("fresh")){ state=fresh(); save(); } // reset before restoring, so a reset never logs a results view
 initLanding();
 if(state.step==="quiz" && state.startedAt && !state.finishedAt){ show("quiz"); renderQ(); track("quiz_resume",{q:state.q+1}); }
 else if(state.step==="results" && state.gatePassed){ showResults(); }
 else if(state.finishedAt && !state.gatePassed){ openGate(); }
 else if(state.step==="gate" && state.startedAt){ openGate(); }
 else show("landing");
-if(params.get("fresh")){ state=fresh(); save(); show("landing"); }
+if(state.step==="landing") trackOnce("landing_view", { headline:LANDING_KEY });
+document.querySelectorAll("[data-legal]").forEach(function(a){ a.onclick = function(e){ e.preventDefault(); $("legalModal").hidden = false; $("legalClose").focus(); track("legal_open"); }; });
+$("legalClose").onclick = function(){ $("legalModal").hidden = true; };
+$("legalModal").onclick = function(e){ if(e.target===this) this.hidden = true; };
+document.addEventListener("keydown", function(e){ if(e.key==="Escape") $("legalModal").hidden = true; });
 </script>
 </body>
 </html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!-- IQly ad v2, 1080x1920 vertical (YouTube Shorts / Demand Gen). Motive: self-enhancement + challenge. v3: cut to ~15 words (feedback: too text heavy).
+     Stat: 65% of Americans agree "I am more intelligent than the average person" (Heck, Simons & Chabris, PLoS ONE 2018, n=2,821).
+     Click URL: entry-screen/index.html?h=half&utm_source=youtube&utm_medium=video&utm_content=1080x1920
+     All copy stays inside the Shorts paid safe zone (top 288, bottom 614, left 65, right 130 px). ?guides=1 shows it.
+     render(t) draws the frame at t seconds (0-6). PNG = render(6). MP4 = 180 frames at 30 fps. Frame 0 already carries the hook. -->
+<html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;color:#fff}
+.ad{position:relative;width:1080px;height:1920px;overflow:hidden;
+ background:radial-gradient(110% 60% at 100% 0%,#6d4dff 0%,rgba(109,77,255,0) 55%),linear-gradient(165deg,#1f2bd6 0%,#2a1d8f 55%,#191970 100%)}
+.deco{position:absolute;color:#fff;opacity:.12}
+.safe{position:absolute;left:65px;right:130px;top:288px;bottom:614px;outline:4px dashed #f0f;display:none}
+.guides .safe{display:block}
+.abs{position:absolute;left:65px}
+.logo{top:298px;display:flex;align-items:center;gap:14px;font-weight:800;font-size:40px;letter-spacing:-1px}
+.logo .m{width:50px;height:50px;border-radius:13px;background:#fff;color:#1f2bd6;display:grid;place-items:center;font-size:22px;font-weight:900}
+.l1{top:400px;font-size:100px;line-height:.98;font-weight:900;letter-spacing:-4px;transform-origin:0 0}
+.l2{top:648px;font-size:58px;font-weight:800;letter-spacing:-2px;color:#FFC93C;white-space:nowrap}
+.l2 span{display:inline-block;background:#FFC93C;color:#141626;padding:0 14px;border-radius:14px;margin:0 4px}
+.card{top:760px;width:885px;height:250px;background:#fff;border-radius:34px;box-shadow:0 30px 70px rgba(5,5,50,.45);color:#141626}
+.card svg{position:absolute;left:34px;top:14px;width:817px;height:226px;overflow:visible}
+.l3{top:1036px;font-size:92px;font-weight:900;letter-spacing:-4px;white-space:nowrap;transform-origin:0 50%}
+.l3 em{font-style:normal;color:#FFC93C}
+.facts{top:1098px;width:885px;font-size:34px;font-weight:700;color:rgba(255,255,255,.82);text-align:center}
+.btn{top:1158px;width:885px;height:100px;border-radius:30px;background:#FFC93C;color:#141626;display:flex;align-items:center;justify-content:center;font-size:50px;font-weight:900;letter-spacing:-1px;box-shadow:0 18px 40px rgba(255,201,60,.35)}
+.src{top:1266px;width:885px;font-size:26px;font-weight:600;color:rgba(255,255,255,.85);text-align:center}
+</style></head><body>
+<div class="ad" id="ad">
+  <svg class="deco" style="width:300px;top:-60px;right:-60px" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+  <svg class="deco" style="width:230px;top:1500px;left:-60px;transform:rotate(-14deg)" viewBox="0 0 40 40"><polygon points="20,4 36,34 4,34" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+  <svg class="deco" style="width:170px;top:1640px;right:120px;transform:rotate(18deg)" viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+
+  <div class="abs logo" id="logo"><div class="m">IQ</div>IQly</div>
+  <div class="abs l1" id="l1">You think you're<br>smarter than<br>average.</div>
+    <div class="abs card" id="card"><svg viewBox="0 0 817 226" id="curve"></svg></div>
+  <div class="abs l3" id="l3">Which half <em>are you?</em></div>
+    <div class="abs btn" id="btn">Find out free &rarr;</div>
+  <div class="abs src" id="src">Source: 2 US surveys, n=2,821 (Heck et al., PLoS ONE 2018)</div>
+  <div class="safe"></div>
+</div>
+<script>
+if(location.search.indexOf("guides=1")>-1) document.getElementById("ad").classList.add("guides");
+var W=817, BASE=176, TOP=40;
+function X(iq){ return (iq-55)/90*W; }
+function Y(iq){ var z=(iq-100)/15; return BASE-(BASE-TOP)*Math.exp(-z*z/2); }
+var all=[], right=[]; for(var iq=55; iq<=145; iq+=1){ var pt=X(iq).toFixed(1)+","+Y(iq).toFixed(1); all.push(pt); if(iq>=100) right.push(pt); }
+document.getElementById("curve").innerHTML =
+ '<defs><clipPath id="clip"><rect id="clipr" x="-10" y="0" width="0" height="222"/></clipPath><clipPath id="clip2"><rect id="clipr2" x="'+X(100)+'" y="0" width="0" height="222"/></clipPath></defs>'+
+ '<g clip-path="url(#clip)"><path d="M0,'+BASE+' L'+all.join(" L")+' L'+W+','+BASE+' Z" fill="#1f2bd6" opacity=".10"/></g>'+
+ '<g clip-path="url(#clip2)"><path d="M'+X(100)+','+BASE+' L'+right.join(" L")+' L'+W+','+BASE+' Z" fill="#FFC93C"/></g>'+
+ '<g clip-path="url(#clip)"><path d="M'+all.join(" L")+'" fill="none" stroke="#1f2bd6" stroke-width="7" stroke-linecap="round"/></g>'+
+ '<line x1="0" x2="'+W+'" y1="'+(BASE+2)+'" y2="'+(BASE+2)+'" stroke="#e4e6f0" stroke-width="4"/>'+
+ '<g id="mid"><line x1="'+X(100)+'" x2="'+X(100)+'" y1="'+(TOP-8)+'" y2="'+BASE+'" stroke="#141626" stroke-width="4" stroke-dasharray="10 8"/>'+
+ '<text x="'+X(100)+'" y="'+(BASE+42)+'" text-anchor="middle" font-size="30" font-weight="800" fill="#141626">average</text></g>'+
+ '<g id="lbl"><text x="'+W+'" y="'+(TOP+18)+'" text-anchor="end" font-size="70" font-weight="900" fill="#141626">65%</text>'+
+ '<text x="'+W+'" y="'+(TOP+50)+'" text-anchor="end" font-size="26" font-weight="800" fill="#141626">think they\'re here</text></g>';
+function clamp(v){ return v<0?0:v>1?1:v; }
+function ease(v){ v=clamp(v); return 1-Math.pow(1-v,3); }
+function back(v){ v=clamp(v); var c=1.7; return 1+(c+1)*Math.pow(v-1,3)+c*Math.pow(v-1,2); }
+function seg(t,a,b){ return (t-a)/(b-a); }
+function fadeUp(el,p,dist){ el.style.opacity=clamp(p*1.4); el.style.transform="translateY("+((1-ease(p))*(dist||60))+"px)"; }
+function render(t){
+  var $=function(i){return document.getElementById(i);};
+  // hook is on screen from frame 0 (thumbnail), with a small punch-in
+  $("l1").style.transform="scale("+(1.06-0.06*ease(seg(t,0,.35)))+")";
+  $("logo").style.opacity=1;
+    fadeUp($("card"),seg(t,.8,1.2),80);
+  document.getElementById("clipr").setAttribute("width", (W+20)*ease(seg(t,1.0,1.8)));
+  $("mid").style.opacity=clamp(seg(t,1.6,1.9));
+  document.getElementById("clipr2").setAttribute("width", (W-X(100))*ease(seg(t,1.9,2.5)));
+  $("lbl").style.opacity=clamp(seg(t,2.1,2.5));
+  var p3=seg(t,2.9,3.3); $("l3").style.opacity=clamp(p3*1.6); $("l3").style.transform="scale("+(0.8+0.2*back(p3))+")";
+    var pb=seg(t,3.6,4.0), pulse=t>4.2?1+0.03*Math.sin((t-4.2)*Math.PI*2/0.7):1;
+  $("btn").style.opacity=clamp(pb*2); $("btn").style.transform="scale("+((0.8+0.2*back(pb))*pulse)+")";
+  $("src").style.opacity=clamp(seg(t,3.8,4.2));
+}
+var m=location.search.match(/t=([\d.]+)/); render(m?parseFloat(m[1]):6);
+</script>
+</body></html>
